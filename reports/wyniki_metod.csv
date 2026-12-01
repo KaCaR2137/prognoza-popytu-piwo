@@ -1,0 +1,7 @@
+szereg,metoda,train_end,test_start,test_end,MAE,MAPE
+Niemcy — piwo C11.05,Naiwna sezonowa,2024-09,2024-10,2026-09,5.6667,5.7716
+Niemcy — piwo C11.05,Holt-Winters,2024-09,2024-10,2026-09,5.7461,5.8530
+Niemcy — piwo C11.05,SARIMA,2024-09,2024-10,2026-09,4.6402,4.6078
+Polska — napoje C11,Naiwna sezonowa,2024-09,2024-10,2026-09,6.4500,6.1078
+Polska — napoje C11,Holt-Winters,2024-09,2024-10,2026-09,8.5909,8.2025
+Polska — napoje C11,SARIMA,2024-09,2024-10,2026-09,7.4568,7.4074

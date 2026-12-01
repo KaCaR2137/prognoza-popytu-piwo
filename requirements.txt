@@ -1,6 +1,7 @@
 pandas
 numpy
 statsmodels
+matplotlib
 scikit-learn
 plotly
 streamlit

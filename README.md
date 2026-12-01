@@ -23,7 +23,7 @@ pip install -r requirements.txt
 python src/pobierz_dane.py       # pobiera szeregi Eurostatu do data/raw/
 python src/analiza_eksploracyjna.py  # zapisuje wykresy do reports/figures/
 python src/porownanie_metod.py   # porównuje prognozy na ostatnich 24 miesiącach
-streamlit run app.py
+streamlit run app.py             # uruchamia aplikację prognozowania
 ```
 
 Porównanie zapisuje metryki MAE/MAPE do `reports/wyniki_metod.csv` oraz wykres

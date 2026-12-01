@@ -1,0 +1,374 @@
+"""Jednostronicowa aplikacja Streamlit do prognozowania szeregu miesięcznego."""
+
+import io
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+
+ROOT_DIR = Path(__file__).resolve().parent
+SRC_DIR = ROOT_DIR / "src"
+RAW_DIR = ROOT_DIR / "data" / "raw"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from prognozy import (  # noqa: E402
+    holt_winters_forecast,
+    mae,
+    mape,
+    naive_seasonal_forecast,
+    sarima_forecast,
+)
+
+
+TEST_MONTHS = 24
+MONTH_NAMES = [
+    "Styczeń",
+    "Luty",
+    "Marzec",
+    "Kwiecień",
+    "Maj",
+    "Czerwiec",
+    "Lipiec",
+    "Sierpień",
+    "Wrzesień",
+    "Październik",
+    "Listopad",
+    "Grudzień",
+]
+SERIES_OPTIONS = {
+    "Niemcy — piwo (C11.05)": (RAW_DIR / "eurostat_c1105_de.csv", "Niemcy — piwo C11.05"),
+    "Polska — napoje (C11)": (RAW_DIR / "eurostat_c11_pl.csv", "Polska — napoje C11"),
+}
+METHODS = {
+    "Naiwna sezonowa": naive_seasonal_forecast,
+    "Holt-Winters": holt_winters_forecast,
+    "SARIMA": sarima_forecast,
+}
+
+st.set_page_config(
+    page_title="Prognoza popytu",
+    page_icon="🍺",
+    layout="centered",
+)
+
+
+def parse_series_csv(file_bytes, file_name):
+    """Wczytuje i waliduje miesięczny szereg z CSV."""
+    data = pd.read_csv(io.BytesIO(file_bytes))
+    data.columns = [str(column).strip().lower() for column in data.columns]
+    renamed_columns = {
+        "data": "date",
+        "wartość": "value",
+        "wartosc": "value",
+    }
+    data = data.rename(columns=renamed_columns)
+    if not {"date", "value"}.issubset(data.columns):
+        raise ValueError(
+            "CSV musi zawierać kolumny „data” i „wartość” "
+            "(akceptowane są też „date” i „value”)."
+        )
+    if data.empty:
+        raise ValueError("CSV nie zawiera żadnych obserwacji.")
+
+    dates = pd.to_datetime(data["date"], errors="coerce")
+    values = pd.to_numeric(data["value"], errors="coerce")
+    if dates.isna().any():
+        raise ValueError("Kolumna dat zawiera puste lub nieprawidłowe daty.")
+    if values.isna().any() or not np.isfinite(values.to_numpy(dtype=float)).all():
+        raise ValueError("Kolumna wartości zawiera braki lub wartości nienumeryczne.")
+
+    monthly_dates = dates.dt.to_period("M").dt.to_timestamp()
+    if monthly_dates.duplicated().any():
+        raise ValueError("CSV może zawierać tylko jedną obserwację na miesiąc.")
+    series = pd.Series(
+        values.to_numpy(dtype=float),
+        index=pd.DatetimeIndex(monthly_dates),
+        name="value",
+    ).sort_index()
+    series = series.asfreq("MS")
+    if series.isna().any():
+        raise ValueError("Szereg zawiera brakujące miesiące.")
+    if len(series) < 2 * TEST_MONTHS:
+        raise ValueError(
+            "Potrzeba co najmniej 48 miesięcy danych: 24 do treningu "
+            "i 24 do walidacji."
+        )
+    series.index.name = "date"
+    return series, Path(file_name).stem
+
+
+@st.cache_data(show_spinner=False)
+def load_builtin_series(path):
+    """Wczytuje zweryfikowany szereg Eurostatu z pliku CSV."""
+    frame = pd.read_csv(path, parse_dates=["date"])
+    series, _ = parse_series_csv(frame.to_csv(index=False).encode("utf-8"), path)
+    return series
+
+
+@st.cache_data(show_spinner=False)
+def evaluate_method(values, dates, method_name):
+    """Oblicza metryki metody na ostatnich 24 miesiącach i zwraca prognozę testową."""
+    series = pd.Series(
+        values,
+        index=pd.DatetimeIndex(dates, freq="MS"),
+        name="value",
+    )
+    train = series.iloc[:-TEST_MONTHS]
+    test = series.iloc[-TEST_MONTHS:]
+    forecast = METHODS[method_name](train, len(test))
+    forecast.index = test.index
+    errors = test.to_numpy() - forecast.to_numpy()
+    return {
+        "MAE": mae(test, forecast),
+        "MAPE": mape(test, forecast),
+        "RMSE": float(np.sqrt(np.mean(np.square(errors)))),
+        "test": test,
+        "forecast": forecast,
+    }
+
+
+@st.cache_data(show_spinner=False)
+def forecast_future(values, dates, method_name, horizon):
+    """Dopasowuje metodę do całej historii i prognozuje przyszły horyzont."""
+    series = pd.Series(
+        values,
+        index=pd.DatetimeIndex(dates, freq="MS"),
+        name="value",
+    )
+    return METHODS[method_name](series, horizon)
+
+
+def format_metrics_table(metrics, best_method):
+    """Buduje tabelę metryk z wyróżnioną najlepszą metodą."""
+    rows = [
+        {
+            "Metoda": method_name,
+            "MAE": result["MAE"],
+            "MAPE": result["MAPE"],
+        }
+        for method_name, result in metrics.items()
+    ]
+    table = pd.DataFrame(rows).sort_values("MAPE").reset_index(drop=True)
+
+    def highlight_best(row):
+        if row["Metoda"] == best_method:
+            return ["background-color: #d9f2e6; font-weight: bold"] * len(row)
+        return [""] * len(row)
+
+    return table.style.apply(highlight_best, axis=1).format(
+        {"MAE": "{:.2f}", "MAPE": "{:.2f}%"}
+    )
+
+
+def render_history_chart(series, label):
+    """Wyświetla kompletną historię szeregu."""
+    figure = go.Figure()
+    figure.add_trace(
+        go.Scatter(
+            x=series.index,
+            y=series.values,
+            mode="lines",
+            name="Historia",
+        )
+    )
+    figure.update_layout(
+        title=f"Historia — {label}",
+        xaxis_title="Data",
+        yaxis_title="Indeks produkcji (2021=100)",
+        margin={"l": 10, "r": 10, "t": 55, "b": 10},
+    )
+    st.plotly_chart(figure, use_container_width=True)
+
+
+def render_future_chart(series, forecast, method_name, label):
+    """Wyświetla ostatnie pięć lat historii i prognozę wybranej metody."""
+    recent_history = series.iloc[-60:]
+    figure = go.Figure()
+    figure.add_trace(
+        go.Scatter(
+            x=recent_history.index,
+            y=recent_history.values,
+            mode="lines",
+            name="Historia",
+        )
+    )
+    figure.add_trace(
+        go.Scatter(
+            x=forecast.index,
+            y=forecast.values,
+            mode="lines+markers",
+            name=f"Prognoza — {method_name}",
+            line={"dash": "dash"},
+        )
+    )
+    figure.update_layout(
+        title=f"Prognoza — {label}",
+        xaxis_title="Data",
+        yaxis_title="Indeks produkcji (2021=100)",
+        margin={"l": 10, "r": 10, "t": 55, "b": 10},
+    )
+    st.plotly_chart(figure, use_container_width=True)
+
+
+def render_recommendation(series, metrics, best_method):
+    """Pokazuje szczytowe miesiące, ich odchylenie i uproszczony zapas bezpieczeństwa."""
+    monthly_means = series.groupby(series.index.month).mean()
+    overall_mean = series.mean()
+    peak_months = (
+        monthly_means.sort_values(ascending=False)
+        .head(3)
+        .rename_axis("Miesiąc")
+        .reset_index(name="Średnia")
+    )
+    peak_months["Miesiąc"] = peak_months["Miesiąc"].map(
+        lambda month: MONTH_NAMES[month - 1]
+    )
+    peak_months["Odchylenie od średniej"] = (
+        (peak_months["Średnia"] / overall_mean - 1) * 100
+    )
+
+    safety_stock = 1.65 * metrics[best_method]["RMSE"]
+    st.markdown("### Rekomendacja planistyczna")
+    st.write(
+        "Szczytowe miesiące wyznaczono na podstawie średniej historycznej "
+        "wartości dla każdego miesiąca kalendarzowego."
+    )
+    st.dataframe(
+        peak_months.style.format(
+            {
+                "Średnia": "{:.2f}",
+                "Odchylenie od średniej": "{:+.1f}%",
+            }
+        ),
+        hide_index=True,
+        width="stretch",
+    )
+    st.write(
+        f"**Zapas bezpieczeństwa:** {safety_stock:.2f} punktu indeksu "
+        f"(1,65 × RMSE metody {best_method} na zbiorze walidacyjnym)."
+    )
+    st.caption(
+        "To uproszczony bufor dla ok. 95% poziomu obsługi przy założeniu "
+        "normalnego rozkładu błędów; podany w punktach indeksu, nie w hektolitrach. "
+        "Do decyzji produkcyjnych należy przeliczyć go na jednostki operacyjne "
+        "i uwzględnić rzeczywisty czas dostawy."
+    )
+
+
+def main():
+    """Wyświetla panel wyboru danych i jednostronicowy widok prognozy."""
+    st.title("Prognoza popytu i planowanie produkcji")
+    st.write(
+        "Porównaj metody prognozowania miesięcznego indeksu produkcji "
+        "i sprawdź rekomendację planistyczną."
+    )
+
+    with st.sidebar:
+        st.header("Ustawienia")
+        selected_source = st.selectbox(
+            "Szereg danych",
+            [*SERIES_OPTIONS, "Własny CSV"],
+            index=0,
+        )
+        uploaded_file = None
+        if selected_source == "Własny CSV":
+            uploaded_file = st.file_uploader(
+                "CSV z kolumnami data, wartość",
+                type=["csv"],
+                help="Wymagany jest miesięczny szereg bez brakujących obserwacji.",
+            )
+        horizon = st.slider(
+            "Horyzont prognozy (miesiące)",
+            min_value=6,
+            max_value=24,
+            value=12,
+        )
+
+    if selected_source == "Własny CSV":
+        if uploaded_file is None:
+            st.info("Wgraj CSV, aby rozpocząć analizę. Wymagane są co najmniej 48 miesięcy.")
+            return
+        try:
+            series, label = parse_series_csv(
+                uploaded_file.getvalue(),
+                uploaded_file.name,
+            )
+        except (ValueError, pd.errors.ParserError, UnicodeDecodeError) as error:
+            st.error(f"Nie można wczytać pliku CSV: {error}")
+            return
+    else:
+        path, label = SERIES_OPTIONS[selected_source]
+        if not path.is_file():
+            st.error(f"Nie znaleziono pliku danych: {path}")
+            return
+        try:
+            series = load_builtin_series(str(path))
+        except (ValueError, pd.errors.ParserError, UnicodeDecodeError) as error:
+            st.error(f"Nie można wczytać danych: {error}")
+            return
+
+    st.subheader(label)
+    st.caption(
+        f"Zakres: {series.index[0]:%Y-%m} – {series.index[-1]:%Y-%m} "
+        f"({len(series)} miesięcy)"
+    )
+    render_history_chart(series, label)
+
+    available_methods = list(METHODS)
+    if (series <= 0).any():
+        available_methods.remove("Holt-Winters")
+        st.warning(
+            "Holt-Winters wymaga dodatnich wartości (sezonowość multiplikatywna), "
+            "dlatego nie jest dostępny dla tego szeregu."
+        )
+    with st.sidebar:
+        selected_methods = st.multiselect(
+            "Metody prognozowania",
+            options=available_methods,
+            default=available_methods,
+        )
+    if not selected_methods:
+        st.warning("Wybierz co najmniej jedną metodę prognozowania.")
+        return
+
+    if len(series) < 2 * TEST_MONTHS:
+        st.error("Do walidacji potrzeba co najmniej 48 miesięcy danych.")
+        return
+
+    values = tuple(float(value) for value in series.to_numpy())
+    dates = tuple(date.isoformat() for date in series.index)
+    metrics = {}
+    with st.spinner("Porównuję metody na ostatnich 24 miesiącach…"):
+        for method_name in selected_methods:
+            metrics[method_name] = evaluate_method(values, dates, method_name)
+
+    best_method = min(metrics, key=lambda method: metrics[method]["MAPE"])
+    st.markdown("### Walidacja na ostatnich 24 miesiącach")
+    st.caption(
+        f"Najlepszą metodę wybieram według najniższego MAPE; "
+        f"zwycięzca: {best_method}."
+    )
+    st.dataframe(
+        format_metrics_table(metrics, best_method),
+        hide_index=True,
+        width="stretch",
+    )
+
+    with st.spinner(f"Tworzę prognozę na {horizon} miesięcy metodą {best_method}…"):
+        future_forecast = forecast_future(
+            values,
+            dates,
+            best_method,
+            horizon,
+        )
+    render_future_chart(series, future_forecast, best_method, label)
+    render_recommendation(series, metrics, best_method)
+
+
+if __name__ == "__main__":
+    main()

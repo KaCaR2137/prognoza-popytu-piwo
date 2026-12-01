@@ -92,3 +92,13 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Co odrzuciliśmy i dlaczego:** wyjaśnienia o braku stabilnej sezonowości jako przyczynie wyniku nie potwierdzają się w naszych szeregach; deklaracja o metodzie naiwnej opisuje wariant niesezonowy, a nie użyty model.
 **Weryfikacja:** ChatGPT opisał naiwną zwykłą („ostatnia obserwacja”), podczas gdy w projekcie stosujemy naiwną sezonową („ten sam miesiąc rok temu”). Teza o braku sezonowości nie pasuje do naszych danych: siła sezonowości wynosi 0,838 dla DE i 0,856 dla PL. Trafniejsze wyjaśnienie to stabilny wzorzec sezonowy, dla którego kopia wartości z poprzedniego roku jest mocnym punktem odniesienia. Dla DE MAPE wynosi 5,77% dla naiwnej sezonowej i 5,85% dla Holt-Wintersa, czyli różnica to około 0,08 punktu procentowego (około 0,1 pp); sama różnica błędu nie dowodzi istotności statystycznej ani biznesowej. Dla PL różnica MAPE jest większa: 6,11% wobec 8,20%.
 **Plik / commit:** pełna odpowiedź w [docs/odpowiedzi_ai/chatgpt_holt_winters.md](odpowiedzi_ai/chatgpt_holt_winters.md); commit (uzupełnić).
+
+### C-004 | 2026-12-01 | Kacper | GitHub Copilot (Agent)
+**Prompt (dokładnie):**
+> Napisz aplikację Streamlit app.py korzystającą z src/prognozy.py. Panel boczny: wybór szeregu (Niemcy piwo / Polska napoje) lub upload własnego CSV (kolumny data, wartość), wybór metod i horyzontu prognozy (6–24 mies.). Strona główna w jednej kolumnie (pod telefon): wykres historii, tabela MAE/MAPE na ostatnich 24 miesiącach z wyróżnioną najlepszą metodą, wykres prognozy najlepszej metody na przyszłość, i sekcja „Rekomendacja planistyczna”: miesiące szczytowe, % odchylenia od średniej i zapas bezpieczeństwa liczony z błędu prognozy. Domyślnie od razu ładuj dane niemieckie. Dodaj streamlit do requirements.txt i uruchom streamlit run app.py.
+**Zmienione pliki:** app.py, README.md, docs/log_promptow.md
+**Co zrobiono:** Dodano jednostronicową aplikację z domyślnymi danymi niemieckimi, uploadem własnego miesięcznego CSV, porównaniem wybranych modeli i rekomendacją. Streamlit było już obecne w requirements.txt, więc nie dodano zduplikowanej zależności.
+**Wynik:** Aplikacja domyślnie pokazuje Niemcy; dla 3 metod zwraca tabelę walidacyjną, prognozę i rekomendację. Streamlit jest już wymieniony w requirements.txt.
+**Weryfikacja:** Streamlit AppTest wykonał aplikację bez wyjątków (0), sprawdzono domyślny szereg niemiecki i tabele; serwer `streamlit run app.py` zwrócił health `ok`. Wczytanie lokalnego szeregu DE (429 miesięcy) i parsowanie przykładowego CSV `data,wartość` (48 miesięcy) przeszły test.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)

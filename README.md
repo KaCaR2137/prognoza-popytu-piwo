@@ -20,6 +20,7 @@ Projekt zaliczeniowy z przedmiotu „AI w logistyce” (UWSB Merito). Zespół: 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+python src/pobierz_dane.py       # pobiera szeregi Eurostatu do data/raw/
 streamlit run app.py
 ```
 

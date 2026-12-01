@@ -49,6 +49,16 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
 
+### C-005 | 2026-12-01 | Kacper | GitHub Copilot (Agent)
+**Prompt (dokładnie):**
+> Popraw app.py: 1) wyróżnienie najlepszej metody w tabeli ma być czytelne w trybie ciemnym i jasnym (np. pogrubienie i znacznik ✅ zamiast tła), 2) na wykresie prognozy pokaż tylko ostatnie 36 miesięcy historii plus prognozę, z przedziałem ±1,96·RMSE jako zacieniony obszar, 3) pod tytułem dodaj 3 kafelki st.metric: najlepsza metoda i jej MAPE, miesiąc szczytowy w prognozie z % względem średniej, zalecany zapas bezpieczeństwa w %. Sprawdź działanie przez AppTest.
+**Zmienione pliki:** app.py, docs/log_promptow.md
+**Co zrobiono:** Zmieniono wyróżnienie zwycięskiej metody na pogrubiony wiersz ze znacznikiem, dodano pasmo prognozy ±1,96·RMSE i trzy kafelki KPI pod tytułem.
+**Wynik:** AppTest dla domyślnych danych DE pokazał 3 kafelki: SARIMA / MAPE 4,61%, lipiec 2027 / +23,3% vs średnia prognozy, zapas bezpieczeństwa 11,8%. Wykres prognozy pokazuje 36 miesięcy historii i zacieniony przedział ±1,96·RMSE.
+**Weryfikacja:** AppTest bez wyjątków; sprawdzono 3 wartości `st.metric`, 36 punktów historii na wykresie prognozy, zacienione pasmo oraz znacznik ✅ i pogrubienie zwycięzcy bez stylowania tła.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)
+
 ### C-003 | 2026-12-01 | Kacper | GitHub Copilot (Agent)
 **Prompt (dokładnie):**
 > Napisz moduł src/prognozy.py z funkcjami dla trzech metod: naiwna sezonowa, Holt-Winters (statsmodels ExponentialSmoothing, trend addytywny, sezonowość multiplikatywna, okres 12) i SARIMA (statsmodels SARIMAX, rząd (1,1,1)(1,1,1,12)). Dodaj funkcje liczące MAE i MAPE. Napisz skrypt src/porownanie_metod.py, który dla obu szeregów z data/raw odetnie ostatnie 24 miesiące jako zbiór testowy, wytrenuje każdą metodę na reszcie, policzy MAE i MAPE, zapisze tabelę do reports/wyniki_metod.csv i wykres prognoza vs rzeczywistość do reports/figures. Uruchom i pokaż tabelę wyników.
@@ -102,3 +112,4 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** Streamlit AppTest wykonał aplikację bez wyjątków (0), sprawdzono domyślny szereg niemiecki i tabele; serwer `streamlit run app.py` zwrócił health `ok`. Wczytanie lokalnego szeregu DE (429 miesięcy) i parsowanie przykładowego CSV `data,wartość` (48 miesięcy) przeszły test.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
+:q

@@ -144,10 +144,10 @@ def forecast_future(values, dates, method_name, horizon):
 
 
 def format_metrics_table(metrics, best_method):
-    """Buduje tabelę metryk z wyróżnioną najlepszą metodą."""
+    """Buduje tabelę metryk z czytelnym oznaczeniem najlepszej metody."""
     rows = [
         {
-            "Metoda": method_name,
+            "Metoda": f"✅ {method_name}" if method_name == best_method else method_name,
             "MAE": result["MAE"],
             "MAPE": result["MAPE"],
         }
@@ -156,8 +156,8 @@ def format_metrics_table(metrics, best_method):
     table = pd.DataFrame(rows).sort_values("MAPE").reset_index(drop=True)
 
     def highlight_best(row):
-        if row["Metoda"] == best_method:
-            return ["background-color: #d9f2e6; font-weight: bold"] * len(row)
+        if row["Metoda"].startswith("✅ "):
+            return ["font-weight: bold"] * len(row)
         return [""] * len(row)
 
     return table.style.apply(highlight_best, axis=1).format(
@@ -185,9 +185,12 @@ def render_history_chart(series, label):
     st.plotly_chart(figure, use_container_width=True)
 
 
-def render_future_chart(series, forecast, method_name, label):
-    """Wyświetla ostatnie pięć lat historii i prognozę wybranej metody."""
-    recent_history = series.iloc[-60:]
+def render_future_chart(series, forecast, method_name, label, rmse):
+    """Wyświetla 36 miesięcy historii, prognozę i pasmo ±1,96 RMSE."""
+    recent_history = series.iloc[-36:]
+    interval_width = 1.96 * rmse
+    lower_bound = forecast - interval_width
+    upper_bound = forecast + interval_width
     figure = go.Figure()
     figure.add_trace(
         go.Scatter(
@@ -195,6 +198,28 @@ def render_future_chart(series, forecast, method_name, label):
             y=recent_history.values,
             mode="lines",
             name="Historia",
+        )
+    )
+    figure.add_trace(
+        go.Scatter(
+            x=lower_bound.index,
+            y=lower_bound.values,
+            mode="lines",
+            line={"width": 0},
+            showlegend=False,
+            hoverinfo="skip",
+        )
+    )
+    figure.add_trace(
+        go.Scatter(
+            x=upper_bound.index,
+            y=upper_bound.values,
+            mode="lines",
+            line={"width": 0},
+            fill="tonexty",
+            fillcolor="rgba(31, 119, 180, 0.18)",
+            name="Przedział ±1,96·RMSE",
+            hovertemplate="Górna granica: %{y:.2f}<extra></extra>",
         )
     )
     figure.add_trace(
@@ -215,6 +240,40 @@ def render_future_chart(series, forecast, method_name, label):
     st.plotly_chart(figure, use_container_width=True)
 
 
+def render_metric_tiles(best_method, metrics, forecast):
+    """Wyświetla trzy najważniejsze wskaźniki prognozy."""
+    forecast_mean = float(forecast.mean())
+    peak_date = forecast.idxmax()
+    peak_month = MONTH_NAMES[peak_date.month - 1]
+    peak_deviation = (float(forecast.max()) / forecast_mean - 1) * 100
+    rmse = metrics[best_method]["RMSE"]
+
+    if forecast_mean > 0:
+        safety_stock_percent = 1.96 * rmse / forecast_mean * 100
+        safety_value = f"{safety_stock_percent:.1f}%"
+        safety_delta = "1,96 × RMSE / średnia prognozy"
+    else:
+        safety_value = "N/D"
+        safety_delta = "średnia prognozy musi być dodatnia"
+
+    method_column, peak_column, safety_column = st.columns(3)
+    method_column.metric(
+        "Najlepsza metoda",
+        best_method,
+        delta=f"MAPE {metrics[best_method]['MAPE']:.2f}%",
+    )
+    peak_column.metric(
+        "Szczyt prognozy",
+        f"{peak_month} {peak_date.year}",
+        delta=f"{peak_deviation:+.1f}% vs średnia prognozy",
+    )
+    safety_column.metric(
+        "Zapas bezpieczeństwa",
+        safety_value,
+        delta=safety_delta,
+    )
+
+
 def render_recommendation(series, metrics, best_method):
     """Pokazuje szczytowe miesiące, ich odchylenie i uproszczony zapas bezpieczeństwa."""
     monthly_means = series.groupby(series.index.month).mean()
@@ -232,7 +291,7 @@ def render_recommendation(series, metrics, best_method):
         (peak_months["Średnia"] / overall_mean - 1) * 100
     )
 
-    safety_stock = 1.65 * metrics[best_method]["RMSE"]
+    safety_stock = 1.96 * metrics[best_method]["RMSE"]
     st.markdown("### Rekomendacja planistyczna")
     st.write(
         "Szczytowe miesiące wyznaczono na podstawie średniej historycznej "
@@ -250,10 +309,10 @@ def render_recommendation(series, metrics, best_method):
     )
     st.write(
         f"**Zapas bezpieczeństwa:** {safety_stock:.2f} punktu indeksu "
-        f"(1,65 × RMSE metody {best_method} na zbiorze walidacyjnym)."
+        f"(1,96 × RMSE metody {best_method} na zbiorze walidacyjnym)."
     )
     st.caption(
-        "To uproszczony bufor dla ok. 95% poziomu obsługi przy założeniu "
+        "To uproszczony bufor około ±95% przy założeniu "
         "normalnego rozkładu błędów; podany w punktach indeksu, nie w hektolitrach. "
         "Do decyzji produkcyjnych należy przeliczyć go na jednostki operacyjne "
         "i uwzględnić rzeczywisty czas dostawy."
@@ -312,13 +371,6 @@ def main():
             st.error(f"Nie można wczytać danych: {error}")
             return
 
-    st.subheader(label)
-    st.caption(
-        f"Zakres: {series.index[0]:%Y-%m} – {series.index[-1]:%Y-%m} "
-        f"({len(series)} miesięcy)"
-    )
-    render_history_chart(series, label)
-
     available_methods = list(METHODS)
     if (series <= 0).any():
         available_methods.remove("Holt-Winters")
@@ -348,6 +400,23 @@ def main():
             metrics[method_name] = evaluate_method(values, dates, method_name)
 
     best_method = min(metrics, key=lambda method: metrics[method]["MAPE"])
+    with st.spinner(f"Tworzę prognozę na {horizon} miesięcy metodą {best_method}…"):
+        future_forecast = forecast_future(
+            values,
+            dates,
+            best_method,
+            horizon,
+        )
+
+    render_metric_tiles(best_method, metrics, future_forecast)
+
+    st.subheader(label)
+    st.caption(
+        f"Zakres: {series.index[0]:%Y-%m} – {series.index[-1]:%Y-%m} "
+        f"({len(series)} miesięcy)"
+    )
+    render_history_chart(series, label)
+
     st.markdown("### Walidacja na ostatnich 24 miesiącach")
     st.caption(
         f"Najlepszą metodę wybieram według najniższego MAPE; "
@@ -359,14 +428,13 @@ def main():
         width="stretch",
     )
 
-    with st.spinner(f"Tworzę prognozę na {horizon} miesięcy metodą {best_method}…"):
-        future_forecast = forecast_future(
-            values,
-            dates,
-            best_method,
-            horizon,
-        )
-    render_future_chart(series, future_forecast, best_method, label)
+    render_future_chart(
+        series,
+        future_forecast,
+        best_method,
+        label,
+        metrics[best_method]["RMSE"],
+    )
     render_recommendation(series, metrics, best_method)
 
 

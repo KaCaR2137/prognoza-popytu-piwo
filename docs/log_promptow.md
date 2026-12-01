@@ -76,3 +76,19 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** Uruchomiono skrypt w środowisku .venv; sprawdzono, że wszystkie 6 plików to poprawne obrazy PNG.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
+
+### P-001 | 2026-12-01 | Kacper | ChatGPT
+**Etap:** wyniki / rekomendacja
+**Cel:** wyjaśnić wynik Holt-Wintersa na tle metody naiwnej i wskazać konsekwencje dla planowania produkcji.
+**Prompt (dokładnie):**
+> Dlaczego Holt-Winters przegrał z metodą naiwną i co z tego wynika dla planowania produkcji?
+**Odpowiedź (skrót w 5 punktach):**
+1. Bardziej złożony model nie musi dawać trafniejszej prognozy; metodę naiwną warto zachować jako punkt odniesienia.
+2. Możliwe przyczyny wyniku to niestabilny trend, zmienność losowa, niedopasowanie parametrów lub krótka historia, ale wymagają one sprawdzenia na danych.
+3. W produkcji błędy prognozy mogą wpływać na wielkość partii, zapasy, zakupy, wykorzystanie mocy i harmonogramowanie.
+4. Modele warto porównywać regularnie oraz uwzględniać koszty przeszacowania i niedoszacowania, nie tylko błąd statystyczny.
+5. Metodę należy dobrać do szeregu i aktualizować po nowych obserwacjach; metody Crostona/TSB mają sens rozważać dla popytu przerywanego.
+**Co wykorzystaliśmy:** podejście do porównywania modeli z naiwną sezonową jako bazową oraz zalecenie oceny wpływu błędów na planowanie i koszty. Wniosek o stabilnym wzorcu sezonowym wykorzystamy w rozdziale „problemy i rozwiązania”.
+**Co odrzuciliśmy i dlaczego:** wyjaśnienia o braku stabilnej sezonowości jako przyczynie wyniku nie potwierdzają się w naszych szeregach; deklaracja o metodzie naiwnej opisuje wariant niesezonowy, a nie użyty model.
+**Weryfikacja:** ChatGPT opisał naiwną zwykłą („ostatnia obserwacja”), podczas gdy w projekcie stosujemy naiwną sezonową („ten sam miesiąc rok temu”). Teza o braku sezonowości nie pasuje do naszych danych: siła sezonowości wynosi 0,838 dla DE i 0,856 dla PL. Trafniejsze wyjaśnienie to stabilny wzorzec sezonowy, dla którego kopia wartości z poprzedniego roku jest mocnym punktem odniesienia. Dla DE MAPE wynosi 5,77% dla naiwnej sezonowej i 5,85% dla Holt-Wintersa, czyli różnica to około 0,08 punktu procentowego (około 0,1 pp); sama różnica błędu nie dowodzi istotności statystycznej ani biznesowej. Dla PL różnica MAPE jest większa: 6,11% wobec 8,20%.
+**Plik / commit:** pełna odpowiedź w [docs/odpowiedzi_ai/chatgpt_holt_winters.md](odpowiedzi_ai/chatgpt_holt_winters.md); commit (uzupełnić).

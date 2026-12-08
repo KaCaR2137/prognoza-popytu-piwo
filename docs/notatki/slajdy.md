@@ -1,6 +1,6 @@
 # Slajdy: treść i notatki dla mówiącego (ok. 8 min)
 
-> Szkic z 8.12.2026. ⚠ = liczba z PR #3, sprawdzić po merge. Kto mówi: do ustalenia (propozycja w nawiasie).
+> Szkic z 8.12.2026. Liczby sprawdzone na `main` 8.12.2026. Kto mówi: do ustalenia (propozycja w nawiasie).
 
 ---
 
@@ -61,7 +61,7 @@
 3. Wykres prognozy z pasmem błędu
 4. Przełączenie na Polskę: wygrywa inna metoda
 5. Wgranie własnego CSV
-6. Rekomendacja: ⚠ szczyt lipiec 2027, +22,1% (DE); plan 12 mies. z buforem
+6. Rekomendacja: szczyt lipiec 2027, +22,1% (DE); plan 12 mies. z buforem
 
 *Zapas:* zrzuty ekranu aplikacji na wypadek braku internetu. (2 min)
 

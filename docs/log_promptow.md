@@ -148,3 +148,13 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** liczby MAE/MAPE i sezonowości z ponownego uruchomienia skryptów (A-003); obliczenia +46% (157,66/107,89) i +70% (104,80/61,81) policzone ręcznie. Linków statsmodels i Eurostat databrowser nie udało się sprawdzić (brak dostępu z sesji), więc ich nie wpisano.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
+
+### A-007 | 2026-12-08 | Kacper | Claude
+**Prompt (dokładnie):**
+> (bez nowego promptu; aktualizacja notatek po merge PR #1-#3 do main)
+**Zmienione pliki:** docs/notatki/README.md, docs/notatki/raport.md, docs/notatki/szkic_raportu.md, docs/notatki/slajdy.md, docs/notatki/dziennik.md, docs/notatki/do_uzupelnienia.md, docs/log_promptow.md
+**Co zrobiono:** Usunięto oznaczenia ⚠ (liczby z PR #3) po sprawdzeniu ich na main, opisano rozwiązania problemów P1, P2 i SARIMA na gładkim szeregu, oznaczono zamknięte pozycje w liście luk.
+**Wynik:** rekomendacja DE (SARIMA): szczyt 2027-07, +22,1%, 4 mies. szczytowe, 5 dołka; PL (naiwna sezonowa): 2027-07, +22,6%, 3 i 2; testy: 24 passed.
+**Weryfikacja:** `plan_produkcji` i `podsumowanie` z `src/rekomendacja.py` uruchomione na obu szeregach z `data/raw/`; `pytest -q` na main `92b1608`.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)

@@ -5,7 +5,7 @@
 **Repozytorium:** https://github.com/KaCaR2137/prognoza-popytu-piwo
 **Aplikacja:** (link do Streamlit Cloud po wdrożeniu)
 
-> Szkic z 8.12.2026. Liczby oznaczone ⚠ pochodzą z PR #3 (jeszcze niezmergowany): sprawdzić w aplikacji po merge. Miejsca `[ZRZUT]` i `[PROMPT]` do uzupełnienia. Docelowo 3-5 stron: przy wklejaniu do Worda skracać rozdział 5, jeśli wyjdzie za długo.
+> Szkic z 8.12.2026. Wszystkie liczby sprawdzone na `main` 8.12.2026. Miejsca `[ZRZUT]` i `[PROMPT]` do uzupełnienia. Docelowo 3-5 stron: przy wklejaniu do Worda skracać rozdział 5, jeśli wyjdzie za długo.
 
 ## 1. Problem logistyczny
 
@@ -46,7 +46,7 @@ Rozwiązanie składa się z trzech części:
    - SARIMA (1,1,1)(1,1,1,12).
 3. **Aplikacja webowa Streamlit** (`app.py`), dostosowana do telefonu: wybór szeregu (Niemcy, Polska) albo wgranie własnego pliku CSV, wybór metod i horyzontu (6-24 mies.), tabela błędów z wyróżnioną najlepszą metodą, wykres prognozy z pasmem błędu i rekomendacja planistyczna.
 
-**Technologie:** Python, pandas, statsmodels, plotly, matplotlib, Streamlit, pytest; VS Code z GitHub Copilot, GitHub, Streamlit Community Cloud.
+**Technologie:** Python, pandas, statsmodels, plotly, matplotlib, Streamlit, pytest (24 testy automatyczne); VS Code z GitHub Copilot, GitHub, Streamlit Community Cloud.
 
 [ZRZUT: aplikacja na telefonie, ekran z kafelkami i wykresem prognozy]
 
@@ -71,8 +71,8 @@ Nie ma jednej najlepszej metody. Dla Niemiec wygrywa SARIMA, dla Polski prosta m
 
 **Rekomendacja planistyczna.** Aplikacja wybiera metodę z najniższym MAPE i dla każdego z 12 przyszłych miesięcy podaje prognozę, bufor bezpieczeństwa 1,96 × RMSE i sygnał szczyt/dołek/standard. Bufor 1,96 × RMSE przy normalnym rozkładzie błędów odpowiada ok. 97,5% poziomu obsługi (bufor jednostronny).
 
-- ⚠ Niemcy (SARIMA): szczyt w lipcu 2027, +22,1% wobec średniej z ostatnich 12 mies.; 4 miesiące szczytowe, 5 miesięcy dołka.
-- ⚠ Polska (naiwna sezonowa): szczyt w lipcu 2027, +22,6%; 3 miesiące szczytowe, 2 miesiące dołka.
+- Niemcy (SARIMA): szczyt w lipcu 2027, +22,1% wobec średniej z ostatnich 12 mies.; 4 miesiące szczytowe, 5 miesięcy dołka.
+- Polska (naiwna sezonowa): szczyt w lipcu 2027, +22,6%; 3 miesiące szczytowe, 2 miesiące dołka.
 
 W praktyce oznacza to, że planista powinien zaplanować dodatkowe zmiany i zapas surowców na miesiące oznaczone jako szczyt, a przestoje konserwacyjne i urlopy na miesiące dołka.
 
@@ -106,8 +106,8 @@ Każde użycie AI zapisaliśmy w `docs/log_promptow.md` (C-xxx Copilot, P-xxx Ch
 | Odrzucone źródła: FRED (licencja zakazuje uczenia maszynowego), TTB USA (zniekształcenia przez raporty kwartalne) | Wybór Eurostatu z jasną licencją |
 | Błędne wyjaśnienie ChatGPT (P-001) | Weryfikacja na danych (siła sezonowości) i odrzucenie błędnej tezy |
 | Założenie o okresie testowym rozjechało się z kodem | Ujednolicenie założenia Z-02 |
-| Wgranie pliku z zerem przerywało aplikację (MAPE dzieli przez wartość rzeczywistą); pliki CSV z polskiego Excela (średnik, przecinek dziesiętny) się nie wczytywały | ⚠ Poprawki w PR #3, pokryte testami |
-| SARIMA na idealnie gładkim sztucznym szeregu nie zbiega i daje ujemną prognozę (wyszło przy pisaniu testów) | ⚠ Opis rozwiązania do uzupełnienia po merge PR #3 |
+| Wgranie pliku z zerem przerywało aplikację (MAPE dzieli przez wartość rzeczywistą); pliki CSV z polskiego Excela (średnik, przecinek dziesiętny) się nie wczytywały | Aplikacja czyta CSV z dowolnym separatorem i polskim przecinkiem, a przy zerze w okresie walidacji pokazuje komunikat zamiast błędu; pokryte testami |
+| SARIMA na idealnie gładkim sztucznym szeregu nie zbiega i daje ujemną prognozę (wyszło przy pisaniu testów) | Test używa szeregu z niewielkim losowym szumem; na danych Eurostatu problem nie występuje. Wniosek: model trzeba sprawdzać na danych podobnych do rzeczywistych |
 | Wyróżnienie tłem nieczytelne w trybie ciemnym | Pogrubienie i znacznik ✅ |
 
 ## 7. Wnioski

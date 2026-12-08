@@ -1,6 +1,6 @@
 # Checklista wymogów i przegląd kodu
 
-Prowadzi: Claude (recenzent). Stan na **2026-12-08**, commit `1dc9cfd` na `main` (sekcje 1-4) i PR #3 (sekcja 5). Termin roboczo ok. 4.01.2027.
+Prowadzi: Claude (recenzent). Stan na **2026-12-08**, commit `1dc9cfd` na `main` (sekcje 1-4) i PR #3 (sekcja 5). **Termin oddania: 12.12.2026 (sobota).** Zostały 4 dni.
 Legenda: ✅ spełnione · 🟡 częściowo · ❌ brak. Każdy status poparty tym, co faktycznie sprawdzono.
 
 ## 1. Wymogi zadania
@@ -55,13 +55,23 @@ Propozycja zakresu `tests/test_prognozy.py` (polecenie dla Copilota, kod pisze C
 5. `app.parse_series_csv`: poprawny CSV, brak kolumn, zdublowany miesiąc, luka w miesiącach, < 48 mies.
 6. Test aplikacji przez `streamlit.testing.v1.AppTest`: start bez wyjątków, 3 kafelki.
 
-## 4. Kolejność prac (propozycja)
+## 4. Kolejność prac pod termin 12.12
 
-1. Testy z Copilotem + zrzuty ekranu (W10, W11) i poprawki P1-P3.
-2. Wdrożenie na Streamlit Community Cloud + kod QR (W6).
-3. Prompty ChatGPT/Gemini dla brakujących etapów i wpisy Emila i Dominika (W12, W13).
-4. Z-03 i rekomendacja w jednostkach operacyjnych (W4, W15).
-5. Raport i prezentacja (W16, W17).
+Zasada: najpierw to, bez czego projekt nie przejdzie (wymogi ❌), potem szlify. Po merge PR #3 statusy W4, W5 i P1-P7 przechodzą na ✅/🟡.
+
+| Dzień | Co | Kto | Wymóg |
+| --- | --- | --- | --- |
+| **wt 8.12 (dziś)** | Merge PR #3, potem #2 i #1 (konflikt w logu: zostawić wszystkie wpisy) | Kacper | — |
+| **śr 9.12** | Wdrożenie na Streamlit Community Cloud + kod QR (bez tego nie ma demo na telefonie) | Kacper | W6 |
+| śr 9.12 | 3 zadania z Copilotem z wpisu A-005 (testy + wyjaśnienie `plan_produkcji`), każde jako C-xxx ze zrzutem; 1 wpis z etapu projektowania (np. „zaproponuj strukturę modułów”) | Kacper | W8, W10, W11 |
+| śr 9.12 | Prompty ChatGPT/Gemini dla brakujących etapów: dane, EDA, metody, rekomendacja (po 1, dosłownie w logu) | Kacper | W12 |
+| śr-czw | Emil i Dominik: każdy 2 × P (ChatGPT) i 1 × C (Copilot, np. prosty test), wpisy w logu | Emil, Dominik | W13 |
+| **czw 10.12** | Raport 3-5 stron z notatek (`docs/notatki/`) | Kacper + wątek notatek | W16 |
+| czw 10.12 | Uzupełnić karty źródeł (data pobrania, braki) i oceny 1-5 w C-001…C-005 | Kacper / Emil | W14, W18 |
+| **pt 11.12** | Prezentacja 5-10 min + próba demo na telefonie przez QR | Kacper, Dominik (slajdy) | W17 |
+| sob 12.12 | Oddanie; aplikacja przełączona na publiczną | Kacper | — |
+
+Do odpuszczenia, jeśli zabraknie czasu: Z-03 (przeliczenie na hektolitry). Wystarczy opisać to w raporcie jako ograniczenie.
 
 ## 5. Przegląd PR #3 (wątek kodu, commity `100a505` i `6b70d3a`)
 

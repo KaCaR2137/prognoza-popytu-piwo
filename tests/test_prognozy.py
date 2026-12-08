@@ -1,6 +1,6 @@
 """Testy metod prognozowania i miar błędu z src/prognozy.py.
 
-Fragment przygotowany przez Claude (wpis A-003 w docs/log_promptow.md).
+Fragment przygotowany przez Claude (wpis A-005 w docs/log_promptow.md).
 """
 
 import numpy as np

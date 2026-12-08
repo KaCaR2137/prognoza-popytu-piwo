@@ -1,6 +1,6 @@
 """Przekłada prognozę popytu na rekomendację planistyczną dla produkcji.
 
-Fragment przygotowany przez Claude (wpis A-003 w docs/log_promptow.md).
+Fragment przygotowany przez Claude (wpis A-005 w docs/log_promptow.md).
 Progi sygnałów to założenie własne Z-04 z docs/zalozenia.md, nie dane źródłowe.
 """
 

@@ -60,7 +60,7 @@ st.set_page_config(
 
 def parse_series_csv(file_bytes, file_name):
     """Wczytuje i waliduje miesięczny szereg z CSV."""
-    # P2 z przeglądu (A-003): pliki z polskiego Excela mają często kodowanie
+    # P2 z przeglądu (A-005): pliki z polskiego Excela mają często kodowanie
     # cp1250, separator ";" i przecinek dziesiętny.
     for encoding in ("utf-8-sig", "cp1250"):
         try:
@@ -297,7 +297,7 @@ def render_metric_tiles(best_method, metrics, forecast):
 
 def render_recommendation(series, metrics, best_method, forecast):
     """Pokazuje szczytowe miesiące, ich odchylenie i uproszczony zapas bezpieczeństwa."""
-    # P5 z przeglądu (A-003): szczyty z ostatnich 5 lat, a nie od 1991.
+    # P5 z przeglądu (A-005): szczyty z ostatnich 5 lat, a nie od 1991.
     recent = series.iloc[-60:]
     monthly_means = recent.groupby(recent.index.month).mean()
     overall_mean = recent.mean()
@@ -345,7 +345,7 @@ def render_recommendation(series, metrics, best_method, forecast):
 
 
 def render_production_plan(series, forecast, rmse):
-    """Pokazuje plan produkcji na horyzont prognozy (fragment od Claude, A-003)."""
+    """Pokazuje plan produkcji na horyzont prognozy (fragment od Claude, A-005)."""
     plan = plan_produkcji(series, forecast, rmse)
     st.markdown("#### Plan na kolejne miesiące")
     st.write(podsumowanie(plan))
@@ -449,7 +449,7 @@ def main():
             try:
                 metrics[method_name] = evaluate_method(values, dates, method_name)
             except ValueError as error:
-                # P1 z przeglądu (A-003): np. zero w okresie walidacji psuje MAPE.
+                # P1 z przeglądu (A-005): np. zero w okresie walidacji psuje MAPE.
                 st.warning(f"Metoda {method_name} pominięta: {error}")
     if not metrics:
         st.error("Żadna metoda nie dała wyniku dla tego szeregu.")

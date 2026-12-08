@@ -1,6 +1,6 @@
 """Test dymny aplikacji Streamlit: czy strona uruchamia się bez błędów.
 
-Fragment przygotowany przez Claude (wpis A-003 w docs/log_promptow.md).
+Fragment przygotowany przez Claude (wpis A-005 w docs/log_promptow.md).
 """
 
 from pathlib import Path

@@ -12,7 +12,7 @@ Legenda: ✅ spełnione · 🟡 częściowo · ❌ brak. Każdy status poparty t
 | W3 | Miary MAE i MAPE | ✅ | `mae()`, `mape()` w `src/prognozy.py`; sprawdzone ręcznie na [100,200] vs [110,190]: MAE 10, MAPE 7,5% |
 | W4 | Rekomendacja planistyczna | 🟡 | Jest w aplikacji (miesiące szczytowe, zapas 1,96·RMSE), ale tylko w punktach indeksu. Brak przeliczenia na jednostki operacyjne (Z-03 „do ustalenia”) |
 | W5 | Aplikacja z UI i danymi z pliku | 🟡 | `app.py` działa (AppTest: DE i PL, horyzont 12 i 24, bez wyjątków). Upload CSV jest, ale nie przyjmuje CSV z polskiego Excela (średnik, przecinek dziesiętny) i wywala się przy zerze w danych (patrz P1, P2) |
-| W6 | Aplikacja publicznie, mobilnie, kod QR | ❌ | Brak wdrożenia na Streamlit Community Cloud i kodu QR. Układ `centered`, jedna kolumna: OK pod telefon |
+| W6 | Aplikacja publicznie, mobilnie, kod QR | ✅ | Wdrożona 8.12 na https://prognoza-piwo.streamlit.app (publiczna), QR w `docs/qr_aplikacja.png`. Widok ~400 px sprawdzony. Przed prezentacją sprawdzić QR telefonem bez logowania |
 | W7 | Repo GitHub | ✅ | `KaCaR2137/prognoza-popytu-piwo` |
 | W8 | Copilot przy **projektowaniu** | 🟡 | Brak wpisu C-xxx z etapu projektowania (np. prośba o strukturę modułów); do dopisania przy kolejnej zmianie |
 | W9 | Copilot przy **implementacji** | ✅ | C-001…C-005 w `docs/log_promptow.md` |

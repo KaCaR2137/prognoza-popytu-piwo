@@ -1,5 +1,7 @@
 # Wdrożenie aplikacji na Streamlit Community Cloud
 
+**Stan 8.12.2026: wdrożone.** Adres: https://prognoza-piwo.streamlit.app (repo `main`, `app.py`, Python 3.13, aplikacja ustawiona jako publiczna). Kod QR: [`qr_aplikacja.png`](qr_aplikacja.png). Każdy push do `main` sam aktualizuje aplikację.
+
 Instrukcja krok po kroku (sprawdzona z dokumentacją Streamlit 8.12.2026). Robi to Kacper, bo potrzebne jest jego konto GitHub.
 
 ## Przed wdrożeniem

@@ -19,3 +19,4 @@ Chronologicznie: co zrobiono, jakie decyzje i problemy. Każdy wpis z commitem l
 
 - **Decyzja: podział pracy na 3 wątki Claude** (kod, weryfikacja i kontrola wymogów, notatki). Kluczowe fragmenty kodu nadal przez Copilota (wymóg zadania).
 - **Notatki** w `docs/notatki/`; Claude ponownie uruchomił `porownanie_metod.py` i `analiza_eksploracyjna.py`: wyniki zgodne z zapisanymi. (A-003)
+- **Przegląd kodu i wymogów** (wątek weryfikacji, PR #2): poprawione Z-02, usunięta linia `:q` z logu, dodana `docs/wymogi_checklista.md` (18 wymogów). Znalezione błędy: P1 zero w CSV → traceback, P2 CSV z polskiego Excela, P4 opis poziomu obsługi dla 1,96·RMSE.

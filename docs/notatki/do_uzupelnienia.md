@@ -4,8 +4,8 @@ Stan na 8.12.2026 (commit `1dc9cfd`). Odhaczać `[x]` po zrobieniu.
 
 ## Niespójności w repo
 
-- [ ] `docs/zalozenia.md` Z-02 mówi: trening do 2023-12, test 2024-01 do 2025-12, prognoza 12 mies. Kod (`src/porownanie_metod.py`) używa: trening do 2024-09, test 2024-10 do 2026-09 (ostatnie 24 mies.), a aplikacja horyzontu 6-24. Poprawić Z-02 albo kod.
-- [ ] `docs/log_promptow.md`: na końcu pliku zbłąkana linia `:q` (ślad po edytorze vim). Usunąć.
+- [x] (PR #2, czeka na merge) `docs/zalozenia.md` Z-02 mówi: trening do 2023-12, test 2024-01 do 2025-12, prognoza 12 mies. Kod (`src/porownanie_metod.py`) używa: trening do 2024-09, test 2024-10 do 2026-09 (ostatnie 24 mies.), a aplikacja horyzontu 6-24. Poprawić Z-02 albo kod.
+- [x] (PR #2, czeka na merge) `docs/log_promptow.md`: na końcu pliku zbłąkana linia `:q` (ślad po edytorze vim). Usunąć.
 - [ ] `docs/log_promptow.md`: C-005 stoi przed C-003 (kolejność wpisów).
 - [ ] Karty źródeł: „Data pobrania” i „Braki” DE wciąż „(uzupełnić)”; z C-001 wiadomo, że braków jest 0.
 
@@ -19,3 +19,9 @@ Stan na 8.12.2026 (commit `1dc9cfd`). Odhaczać `[x]` po zrobieniu.
 - [ ] Wdrożenie na Streamlit Community Cloud + kod QR.
 - [ ] Z-03: przeliczenie indeksu na hektolitry (opcjonalne).
 - [ ] Liczby z C-005 (lipiec 2027, +23,3%, zapas 11,8%) odtworzyć w aplikacji przed wpisaniem do raportu.
+
+## Błędy w kodzie z przeglądu (PR #2, `docs/wymogi_checklista.md`)
+
+- [ ] P1: zero w wgranym CSV kończy się tracebackiem (MAPE dzieli przez wartość rzeczywistą).
+- [ ] P2: CSV z polskiego Excela (średnik, przecinek dziesiętny) nie wczytuje się.
+- [ ] P4: zapas 1,96 × RMSE opisany jako ok. 95%; jako bufor jednostronny odpowiada ok. 97,5% poziomu obsługi. Poprawić opis w aplikacji i w raporcie.

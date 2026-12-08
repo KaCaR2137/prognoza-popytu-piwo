@@ -12,7 +12,7 @@ Układ zgodny z treścią zadania: problem, rozwiązanie AI, dane, technologie, 
 
 - [F] Aplikacja Streamlit (`app.py`): wybór szeregu (DE/PL) lub upload własnego CSV (data, wartość), wybór metod, horyzont 6-24 mies.; porównanie MAE/MAPE na ostatnich 24 mies., wykres prognozy najlepszej metody, rekomendacja planistyczna. Źródło: C-004, C-005.
 - [F] Rekomendacja w aplikacji: 3 miesiące szczytowe z % odchylenia od średniej + zapas bezpieczeństwa = 1,96 × RMSE najlepszej metody (w punktach indeksu, nie w hektolitrach). Źródło: `app.py`, funkcja `render_recommendation`.
-- [Z] Zapas 1,96 × RMSE zakłada normalny rozkład błędów (ok. 95%) i pomija czas dostawy; aplikacja sama to zaznacza w podpisie.
+- [Z] Zapas 1,96 × RMSE zakłada normalny rozkład błędów i pomija czas dostawy. Uwaga z przeglądu kodu (PR #2, P4): jako bufor jednostronny to ok. 97,5% poziomu obsługi, a nie 95%, jak podaje podpis w aplikacji.
 - [F] Narzędzia AI w procesie: Copilot (Agent) pisał kod, ChatGPT interpretował wyniki (P-001), Claude zaplanował projekt, znalazł i zweryfikował źródła danych (A-001). Pełny log: [../log_promptow.md](../log_promptow.md).
 - [O] Ważne do podkreślenia: „AI” w projekcie to dwie warstwy: (1) modele prognostyczne (statystyczne, nie uczenie głębokie) i (2) asystenci AI w procesie wytwarzania. Warto to nazwać wprost, żeby prowadzący nie szukał sieci neuronowej.
 
@@ -70,7 +70,8 @@ Kandydaci na zrzuty ekranu / listingi (zrzuty w `docs/zrzuty_copilot/` jeszcze p
 - [F] Odrzucone źródła: FRED (regulamin zakazuje użycia do ML), TTB USA (artefakt raportów kwartalnych), GUS (nie potwierdzono miesięcznych danych o piwie).
 - [F] ChatGPT (P-001) wyjaśnił przegraną Holt-Wintersa „brakiem sezonowości” i opisał naiwną niesezonową; zweryfikowane na danych jako błędne (siła sezonowości 0,84-0,86). Dobry przykład krytycznej weryfikacji odpowiedzi AI.
 - [F] Wyróżnienie najlepszej metody tłem było nieczytelne w trybie ciemnym → zamienione na pogrubienie i ✅ (C-005).
-- [O] Okres testowy w kodzie różni się od zapisanego założenia Z-02 (patrz [do_uzupelnienia.md](do_uzupelnienia.md)) — albo poprawić założenie, albo opisać jako zmianę decyzji.
+- [F] Założenie Z-02 (test 2024-01..2025-12) rozjechało się z kodem (ostatnie 24 mies.); przegląd poprawił Z-02 na „ostatnie 24 mies., domyślna prognoza 12 mies.” (PR #2).
+- [F] Przegląd kodu (PR #2) znalazł: zero w wgranym CSV daje traceback (MAPE), CSV z polskiego Excela (średnik, przecinek) się nie wczytuje. Status poprawek: patrz [do_uzupelnienia.md](do_uzupelnienia.md).
 
 ## 8. Wnioski (szkic)
 

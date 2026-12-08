@@ -158,3 +158,13 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** `plan_produkcji` i `podsumowanie` z `src/rekomendacja.py` uruchomione na obu szeregach z `data/raw/`; `pytest -q` na main `92b1608`.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
+
+### A-008 | 2026-12-08 | Kacper | Claude
+**Prompt (dokładnie):**
+> A mogę dać ci dostęp do chroma i sam na githubie to zrobisz? Na ile jesteśmy w stanie to zautomatyzować bo mam strasznie mało czasu żeby nad tym usiąść a chcę żeby było to bardzo dobrze zrobione
+**Zmienione pliki:** docs/qr_aplikacja.png (nowy), docs/wdrozenie.md, docs/wymogi_checklista.md, docs/log_promptow.md
+**Co zrobiono:** Claude wdrożył aplikację na Streamlit Community Cloud przez przeglądarkę Kacpra wg `docs/wdrozenie.md` (logowanie i zgodę GitHub na prywatne repo kliknął Kacper). Ustawienia: repo `main`, `app.py`, Python 3.13, adres https://prognoza-piwo.streamlit.app, aplikacja przełączona na publiczną. Kod QR wygenerowany biblioteką `qrcode` (korekcja błędów M).
+**Wynik:** aplikacja działa w chmurze; dla DE: najlepsza SARIMA (MAPE 4,61%), szczyt prognozy lipiec 2027, bufor 11,85 pkt, te same liczby co lokalnie.
+**Weryfikacja:** przed wdrożeniem 24 testy pytest i `streamlit run` lokalnie na Pythonie 3.13; po wdrożeniu strona obejrzana w oknie ~400 px (kafelki, wykresy, tabela walidacji, plan) bez błędów; QR odczytany z PNG przez OpenCV daje dokładnie adres aplikacji.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)

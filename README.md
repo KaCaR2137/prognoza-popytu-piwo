@@ -43,6 +43,7 @@ docs/log_promptow.md    # prompty ChatGPT/Gemini, użycia Copilota i Claude
 docs/karty_zrodel/      # karta źródła dla każdego zbioru
 docs/zalozenia.md       # własne założenia, oddzielone od danych źródłowych
 docs/zasady_pracy_z_ai.md
+docs/wdrozenie.md       # wdrożenie na Streamlit Community Cloud i kod QR
 docs/zrzuty_copilot/    # zrzuty ekranu podpowiedzi Copilota do raportu i prezentacji
 ```
 

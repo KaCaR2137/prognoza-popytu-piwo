@@ -11,7 +11,7 @@ Układ zgodny z treścią zadania: problem, rozwiązanie AI, dane, technologie, 
 ## 2. Rozwiązanie z wykorzystaniem AI
 
 - [F] Aplikacja Streamlit (`app.py`): wybór szeregu (DE/PL) lub upload własnego CSV (data, wartość), wybór metod, horyzont 6-24 mies.; porównanie MAE/MAPE na ostatnich 24 mies., wykres prognozy najlepszej metody, rekomendacja planistyczna. Źródło: C-004, C-005.
-- [F] (PR #3, przed merge) Nowa rekomendacja w `src/rekomendacja.py`: plan na 12 mies. z buforem 1,96·RMSE i sygnałem szczyt/dołek/standard (±10% wobec średniej z ostatnich 12 mies., założenie Z-04). Wyniki wg PR #3: DE (SARIMA) szczyt 2027-07, +22,1%, 4 mies. szczytowe, 5 dołka; PL (naiwna sezonowa) szczyt 2027-07, +22,6%, 3 szczytowe, 2 dołka.
+- [F] (PR #3; sprawdzone na `main` 8.12.2026) Nowa rekomendacja w `src/rekomendacja.py`: plan na 12 mies. z buforem 1,96·RMSE i sygnałem szczyt/dołek/standard (±10% wobec średniej z ostatnich 12 mies., założenie Z-04). Wyniki wg PR #3: DE (SARIMA) szczyt 2027-07, +22,1%, 4 mies. szczytowe, 5 dołka; PL (naiwna sezonowa) szczyt 2027-07, +22,6%, 3 szczytowe, 2 dołka.
 - [Z] Z-04: próg ±10% przyjęty umownie jako odchylenie wymagające zmiany obsady.
 - [F] Wersja z 1.12 (przed PR #3): 3 miesiące szczytowe z % odchylenia od średniej + zapas bezpieczeństwa = 1,96 × RMSE najlepszej metody (w punktach indeksu, nie w hektolitrach). Źródło: `app.py`, funkcja `render_recommendation`.
 - [Z] Zapas 1,96 × RMSE zakłada normalny rozkład błędów i pomija czas dostawy. Uwaga z przeglądu kodu (PR #2, P4): jako bufor jednostronny to ok. 97,5% poziomu obsługi, a nie 95%, jak podaje podpis w aplikacji.
@@ -63,7 +63,7 @@ Kandydaci na zrzuty ekranu / listingi (zrzuty w `docs/zrzuty_copilot/` jeszcze p
 - C-003: prompt z dokładną specyfikacją modeli → `prognozy.py` + `porownanie_metod.py` + tabela wyników. Najlepszy przykład do prezentacji kodu.
 - C-005: iteracja UI (tryb ciemny, pasmo ±1,96·RMSE, kafelki KPI) z samodzielną weryfikacją przez Streamlit AppTest.
 - [F] Copilot sam dopisywał wpisy do logu dzięki `.github/copilot-instructions.md` (A-002) — mechanizm zadziałał (wpisy C-002 do C-005 powstały automatycznie).
-- [F] (PR #3) 23 testy pytest w `tests/`, przechodzą (sprawdzone 8.12.2026 na gałęzi PR #3).
+- [F] 24 testy pytest w `tests/`, przechodzą (sprawdzone 8.12.2026 na `main`).
 - [F] Copilot zauważył, że `streamlit` już jest w `requirements.txt`, i nie dodał duplikatu (C-004).
 - Oceny przydatności 1-5 we wpisach C-001 do C-005: **do uzupełnienia przez Kacpra**.
 
@@ -72,7 +72,7 @@ Kandydaci na zrzuty ekranu / listingi (zrzuty w `docs/zrzuty_copilot/` jeszcze p
 - [F] Brak danych C11.05 dla PL (i CZ) w Eurostacie → wzięto agregat C11 (napoje) i opisano ograniczenie w karcie.
 - [F] Odrzucone źródła: FRED (regulamin zakazuje użycia do ML), TTB USA (artefakt raportów kwartalnych), GUS (nie potwierdzono miesięcznych danych o piwie).
 - [F] ChatGPT (P-001) wyjaśnił przegraną Holt-Wintersa „brakiem sezonowości” i opisał naiwną niesezonową; zweryfikowane na danych jako błędne (siła sezonowości 0,84-0,86). Dobry przykład krytycznej weryfikacji odpowiedzi AI.
-- [F] SARIMA na idealnie gładkim sztucznym szeregu nie zbiega i daje ujemną prognozę; wyszło przy pisaniu testów (PR #3). Wniosek: testy na danych syntetycznych ujawniają ograniczenia modeli.
+- [F] SARIMA na idealnie gładkim sztucznym szeregu nie zbiega i daje ujemną prognozę; wyszło przy pisaniu testów (PR #3); test używa szeregu z szumem, na danych Eurostatu problem nie występuje. Wniosek: testy na danych syntetycznych ujawniają ograniczenia modeli.
 - [F] Wyróżnienie najlepszej metody tłem było nieczytelne w trybie ciemnym → zamienione na pogrubienie i ✅ (C-005).
 - [F] Założenie Z-02 (test 2024-01..2025-12) rozjechało się z kodem (ostatnie 24 mies.); przegląd poprawił Z-02 na „ostatnie 24 mies., domyślna prognoza 12 mies.” (PR #2).
 - [F] Przegląd kodu (PR #2) znalazł: zero w wgranym CSV daje traceback (MAPE), CSV z polskiego Excela (średnik, przecinek) się nie wczytuje. Status poprawek: patrz [do_uzupelnienia.md](do_uzupelnienia.md).

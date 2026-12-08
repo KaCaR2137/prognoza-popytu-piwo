@@ -7,7 +7,7 @@ Progi sygnałów to założenie własne Z-04 z docs/zalozenia.md, nie dane źró
 import pandas as pd
 
 
-Z_95 = 1.96  # jednostronnie ok. 97,5% poziomu obsługi przy normalnych błędach (jak w aplikacji)
+Z_BUFOR = 1.96  # jednostronnie ok. 97,5% poziomu obsługi przy normalnych błędach (jak w aplikacji)
 PROG_SZCZYTU = 0.10  # +10% ponad poziom bazowy -> miesiąc szczytowy (Z-04)
 PROG_DOLKA = 0.10  # -10% poniżej poziomu bazowego -> miesiąc niskiego popytu (Z-04)
 
@@ -23,7 +23,7 @@ def poziom_bazowy(history, months=12):
     return float(history.iloc[-months:].mean())
 
 
-def plan_produkcji(history, forecast, rmse, z=Z_95):
+def plan_produkcji(history, forecast, rmse, z=Z_BUFOR):
     """Buduje tabelę planu: prognoza, bufor bezpieczeństwa, plan z buforem i sygnał.
 
     Bufor = z * RMSE metody z walidacji (uproszczenie: błędy normalne,

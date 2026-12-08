@@ -58,6 +58,19 @@ st.set_page_config(
 )
 
 
+DATE_FORMATS = ("%Y-%m", "%Y-%m-%d", "%d.%m.%Y", "%m.%Y", "%Y/%m/%d", "%d/%m/%Y")
+
+
+def _parse_dates(raw_dates):
+    """Rozpoznaje format dat; polski Excel zapisuje dd.mm.rrrr (R1 z przeglądu, A-005)."""
+    text = raw_dates.astype(str).str.strip()
+    for date_format in DATE_FORMATS:
+        dates = pd.to_datetime(text, format=date_format, errors="coerce")
+        if not dates.isna().any():
+            return dates
+    return pd.to_datetime(text, errors="coerce", dayfirst=True)
+
+
 def parse_series_csv(file_bytes, file_name):
     """Wczytuje i waliduje miesięczny szereg z CSV."""
     # P2 z przeglądu (A-005): pliki z polskiego Excela mają często kodowanie
@@ -86,7 +99,7 @@ def parse_series_csv(file_bytes, file_name):
     if data.empty:
         raise ValueError("CSV nie zawiera żadnych obserwacji.")
 
-    dates = pd.to_datetime(data["date"], errors="coerce")
+    dates = _parse_dates(data["date"])
     raw_values = data["value"]
     if not pd.api.types.is_numeric_dtype(raw_values):
         raw_values = (
@@ -337,7 +350,7 @@ def render_recommendation(series, metrics, best_method, forecast):
     render_production_plan(series, forecast, metrics[best_method]["RMSE"])
     st.caption(
         "To uproszczony, jednostronny bufor: przy normalnym rozkładzie błędów "
-        "pokrywa popyt w ok. 97,5% miesięcy (dla 95% byłoby 1,645 × RMSE), "
+        "pokrywa popyt w ok. 97,5% miesięcy (dla 95% byłoby 1,645 × RMSE). "
         "Podany w punktach indeksu, nie w hektolitrach. "
         "Do decyzji produkcyjnych należy przeliczyć go na jednostki operacyjne "
         "i uwzględnić rzeczywisty czas dostawy."

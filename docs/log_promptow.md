@@ -112,10 +112,11 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** Streamlit AppTest wykonał aplikację bez wyjątków (0), sprawdzono domyślny szereg niemiecki i tabele; serwer `streamlit run app.py` zwrócił health `ok`. Wczytanie lokalnego szeregu DE (429 miesięcy) i parsowanie przykładowego CSV `data,wartość` (48 miesięcy) przeszły test.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
+:q
 
 ### A-004 | 2026-12-08 | Kacper | Claude
 **Cel:** przegląd kodu i kontrola spełnienia wymogów zadania.
 **Polecenie (skrót):** weryfikować kod piszącego, zapisywać co potrzebne i kontrolować spełnienie wymogów.
-**Zmienione pliki:** docs/wymogi_checklista.md (nowy), docs/zalozenia.md (Z-02 zgodne z kodem), docs/log_promptow.md
-**Co wykorzystaliśmy:** checklista 18 wymogów ze statusem i 7 uwag do kodu (P1-P7) do poprawienia przez Copilota.
+**Zmienione pliki:** docs/wymogi_checklista.md (nowy), docs/log_promptow.md
+**Co wykorzystaliśmy:** checklista 18 wymogów ze statusem, 7 uwag do kodu (P1-P7) i przegląd PR #3 (uwagi R1-R4). Niezgodność Z-02 i linię `:q` poprawia PR #3.
 **Weryfikacja:** `src/porownanie_metod.py` uruchomiony ponownie na czystym środowisku daje te same MAE/MAPE co `reports/wyniki_metod.csv` (różnica tylko HW PL w 4. miejscu po przecinku); aplikacja sprawdzona przez AppTest (DE, PL, horyzont 24) bez wyjątków; błędy P1 i P2 odtworzone na sztucznych plikach CSV.

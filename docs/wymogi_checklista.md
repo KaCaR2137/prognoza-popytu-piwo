@@ -1,6 +1,6 @@
 # Checklista wymogów i przegląd kodu
 
-Prowadzi: Claude (recenzent). Stan na **2026-12-08**, commit `1dc9cfd` na `main`. Termin roboczo ok. 4.01.2027.
+Prowadzi: Claude (recenzent). Stan na **2026-12-08**, commit `1dc9cfd` na `main` (sekcje 1-4) i PR #3 (sekcja 5). Termin roboczo ok. 4.01.2027.
 Legenda: ✅ spełnione · 🟡 częściowo · ❌ brak. Każdy status poparty tym, co faktycznie sprawdzono.
 
 ## 1. Wymogi zadania
@@ -21,10 +21,10 @@ Legenda: ✅ spełnione · 🟡 częściowo · ❌ brak. Każdy status poparty t
 | W12 | Prompty ChatGPT/Gemini na każdym etapie | ❌ | Jest tylko P-001 (etap: wyniki). Brakuje: dane, EDA, metody, rekomendacja, raport |
 | W13 | Każda osoba w logu (min. 2×P, 1×C, wg `zasady_pracy_z_ai.md`) | ❌ | Wszystkie wpisy są Kacpra. Emil i Dominik: 0 wpisów |
 | W14 | Karta źródła dla każdego zbioru | 🟡 | Są obie karty. Do uzupełnienia: „Data pobrania” (obie) i „Braki” (DE). Fakty z repo: pliki zapisane w commicie `187039b` 2026-12-01, 0 braków w obu szeregach (DE 429, PL 321 mies.) |
-| W15 | Oddzielenie danych źródłowych od założeń | 🟡 | `docs/zalozenia.md` istnieje. Z-02 był sprzeczny z kodem, poprawione w tym PR. Z-03 otwarte. Aplikacja nie oznacza jeszcze, co jest założeniem (np. Z-01 „produkcja = popyt”) |
+| W15 | Oddzielenie danych źródłowych od założeń | 🟡 | `docs/zalozenia.md` istnieje. Z-02 był sprzeczny z kodem (test 2024-01..2025-12 zamiast ostatnich 24 mies.), poprawia PR #3. Z-03 otwarte. Aplikacja nie oznacza jeszcze, co jest założeniem (np. Z-01 „produkcja = popyt”) |
 | W16 | Raport 3-5 stron | ❌ | Brak. Sekcje: problem, rozwiązanie AI, dane, technologie, przykłady Copilota, problemy, wnioski |
 | W17 | Prezentacja 5-10 min | ❌ | Brak. Elementy: problem, demo, funkcje AI, kod z Copilotem, ocena Copilota |
-| W18 | Oceny przydatności i commity w logu Copilota | 🟡 | We wszystkich wpisach C-001…C-005 pola „Ocena (1-5)” i „Commit” = „(uzupełnić)”. Wpisy C są nie po kolei (C-005 przed C-003). Usunięta zbłąkana linia `:q` (pozostałość z vim) na końcu logu |
+| W18 | Oceny przydatności i commity w logu Copilota | 🟡 | We wszystkich wpisach C-001…C-005 pola „Ocena (1-5)” i „Commit” = „(uzupełnić)”. Wpisy C są nie po kolei (C-005 przed C-003). Zbłąkana linia `:q` na końcu logu, usuwa ją PR #3 |
 
 ## 2. Przegląd kodu (stan `1dc9cfd`)
 
@@ -62,3 +62,14 @@ Propozycja zakresu `tests/test_prognozy.py` (polecenie dla Copilota, kod pisze C
 3. Prompty ChatGPT/Gemini dla brakujących etapów i wpisy Emila i Dominika (W12, W13).
 4. Z-03 i rekomendacja w jednostkach operacyjnych (W4, W15).
 5. Raport i prezentacja (W16, W17).
+
+## 5. Przegląd PR #3 (wątek kodu, commit `100a505`)
+
+**Sprawdzone:** `python -m pytest` na czystym venv z przypiętymi wersjami: 23 passed (2 ostrzeżenia zbieżności SARIMA na sztucznym szeregu, nie błąd). AppTest DE: bez wyjątków, 3 kafelki (SARIMA, lipiec 2027, 11,8%), 3 tabele. P1-P7 rozwiązane zgodnie z opisem; CSV z `;`, przecinkiem i cp1250 przy datach `RRRR-MM` wczytuje się poprawnie.
+
+| ID | Waga | Uwaga |
+| --- | --- | --- |
+| R1 | wysoka (demo) | Daty z polskiego Excela `dd.mm.rrrr` (np. `01.02.2020`) są czytane jako miesiąc-dzień, więc plik odpada z mylącym komunikatem „tylko jedna obserwacja na miesiąc” (sprawdzone na 60-miesięcznym pliku). Poprawka: `pd.to_datetime(..., dayfirst=True)` albo jawne formaty `%Y-%m`, `%Y-%m-%d`, `%d.%m.%Y` |
+| R2 | wymóg | Kod i 23 testy napisał Claude, nie Copilot. Log A-005 to uczciwie opisuje, ale wymóg W10 („Copilot przy testowaniu”) nadal wymaga własnych testów Copilota (C-xxx + zrzuty). Lista 3 zadań dla Copilota jest w A-005 |
+| R3 | niska | Podpis pod zapasem: „...byłoby 1,645 × RMSE), Podany w punktach...”: duża litera po przecinku; stała `Z_95` w `src/rekomendacja.py` oznacza w praktyce 97,5% (nazwa myląca) |
+| R4 | proces | PR #1, #2 i #3 dopisują na końcu `docs/log_promptow.md`, więc drugi i trzeci merge da konflikt: zostawić wszystkie wpisy (A-003 notatki, A-004 przegląd, A-005 kod) |

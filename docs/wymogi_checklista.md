@@ -63,13 +63,13 @@ Propozycja zakresu `tests/test_prognozy.py` (polecenie dla Copilota, kod pisze C
 4. Z-03 i rekomendacja w jednostkach operacyjnych (W4, W15).
 5. Raport i prezentacja (W16, W17).
 
-## 5. Przegląd PR #3 (wątek kodu, commit `100a505`)
+## 5. Przegląd PR #3 (wątek kodu, commity `100a505` i `6b70d3a`)
 
 **Sprawdzone:** `python -m pytest` na czystym venv z przypiętymi wersjami: 23 passed (2 ostrzeżenia zbieżności SARIMA na sztucznym szeregu, nie błąd). AppTest DE: bez wyjątków, 3 kafelki (SARIMA, lipiec 2027, 11,8%), 3 tabele. P1-P7 rozwiązane zgodnie z opisem; CSV z `;`, przecinkiem i cp1250 przy datach `RRRR-MM` wczytuje się poprawnie.
 
-| ID | Waga | Uwaga |
+| ID | Status | Uwaga |
 | --- | --- | --- |
-| R1 | wysoka (demo) | Daty z polskiego Excela `dd.mm.rrrr` (np. `01.02.2020`) są czytane jako miesiąc-dzień, więc plik odpada z mylącym komunikatem „tylko jedna obserwacja na miesiąc” (sprawdzone na 60-miesięcznym pliku). Poprawka: `pd.to_datetime(..., dayfirst=True)` albo jawne formaty `%Y-%m`, `%Y-%m-%d`, `%d.%m.%Y` |
-| R2 | wymóg | Kod i 23 testy napisał Claude, nie Copilot. Log A-005 to uczciwie opisuje, ale wymóg W10 („Copilot przy testowaniu”) nadal wymaga własnych testów Copilota (C-xxx + zrzuty). Lista 3 zadań dla Copilota jest w A-005 |
-| R3 | niska | Podpis pod zapasem: „...byłoby 1,645 × RMSE), Podany w punktach...”: duża litera po przecinku; stała `Z_95` w `src/rekomendacja.py` oznacza w praktyce 97,5% (nazwa myląca) |
+| R1 | ✅ poprawione w `6b70d3a` (sprawdzone: plik dd.mm.rrrr, cp1250, `;` wczytuje się, 60 mies.; 24 passed) | Daty z polskiego Excela `dd.mm.rrrr` (np. `01.02.2020`) są czytane jako miesiąc-dzień, więc plik odpada z mylącym komunikatem „tylko jedna obserwacja na miesiąc” (sprawdzone na 60-miesięcznym pliku). Poprawka: `pd.to_datetime(..., dayfirst=True)` albo jawne formaty `%Y-%m`, `%Y-%m-%d`, `%d.%m.%Y` |
+| R2 | otwarte (wymóg) | Kod i 23 testy napisał Claude, nie Copilot. Log A-005 to uczciwie opisuje, ale wymóg W10 („Copilot przy testowaniu”) nadal wymaga własnych testów Copilota (C-xxx + zrzuty). Lista 3 zadań dla Copilota jest w A-005 |
+| R3 | ✅ poprawione w `6b70d3a` | Podpis pod zapasem: „...byłoby 1,645 × RMSE), Podany w punktach...”: duża litera po przecinku; stała `Z_95` w `src/rekomendacja.py` oznacza w praktyce 97,5% (nazwa myląca) |
 | R4 | proces | PR #1, #2 i #3 dopisują na końcu `docs/log_promptow.md`, więc drugi i trzeci merge da konflikt: zostawić wszystkie wpisy (A-003 notatki, A-004 przegląd, A-005 kod) |

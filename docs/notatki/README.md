@@ -1,6 +1,6 @@
 # Notatki do raportu i prezentacji
 
-Materiał roboczy, z którego składamy raport (3-5 stron) i prezentację (5-10 min). Prowadzi Claude na podstawie historii commitów i plików w repo; zespół poprawia i uzupełnia.
+Materiał roboczy, z którego składamy raport (3-5 stron) i prezentację (5-10 min). Przygotowuje Claude na podstawie historii commitów i plików w repo; zespół poprawia i uzupełnia.
 
 | Plik | Co zawiera |
 | --- | --- |

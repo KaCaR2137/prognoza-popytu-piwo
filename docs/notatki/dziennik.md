@@ -17,9 +17,9 @@ Chronologicznie: co zrobiono, jakie decyzje i problemy. Każdy wpis z commitem l
 
 ## 2026-12-08
 
-- **Decyzja: podział pracy na 3 wątki Claude** (kod, weryfikacja i kontrola wymogów, notatki). Kluczowe fragmenty kodu nadal przez Copilota (wymóg zadania).
+- **Podział zadań dla Claude:** rekomendacja i testy, przegląd kodu z kontrolą wymogów, notatki do raportu. Kluczowe fragmenty kodu przechodzą przez Copilota (wymóg zadania).
 - **Notatki** w `docs/notatki/`; Claude ponownie uruchomił `porownanie_metod.py` i `analiza_eksploracyjna.py`: wyniki zgodne z zapisanymi. (A-003)
-- **Przegląd kodu i wymogów** (wątek weryfikacji, PR #2): poprawione Z-02, usunięta linia `:q` z logu, dodana `docs/wymogi_checklista.md` (18 wymogów). Znalezione błędy: P1 zero w CSV → traceback, P2 CSV z polskiego Excela, P4 opis poziomu obsługi dla 1,96·RMSE.
-- **Rekomendacja planistyczna i testy** (wątek kodu, PR #3, A-005): plan 12 mies. z buforem i sygnałem ±10% (Z-04), poprawki P1-P7, 24 testy pytest. Problem: SARIMA na gładkim sztucznym szeregu nie zbiega i daje ujemną prognozę. Numeracja logu ustalona: A-003 notatki, A-004 przegląd, A-005 kod.
+- **Przegląd kodu i wymogów** (PR #2, A-004): poprawione Z-02, usunięta linia `:q` z logu, dodana `docs/wymogi_checklista.md` (18 wymogów). Znalezione błędy: P1 zero w CSV → traceback, P2 CSV z polskiego Excela, P4 opis poziomu obsługi dla 1,96·RMSE.
+- **Rekomendacja planistyczna i testy** (PR #3, A-005): plan 12 mies. z buforem i sygnałem ±10% (Z-04), poprawki P1-P7, 24 testy pytest. Problem: SARIMA na gładkim sztucznym szeregu nie zbiega i daje ujemną prognozę. Numeracja logu ustalona: A-003 notatki, A-004 przegląd, A-005 kod.
 - **Merge PR #1-#3 do main** (`92b1608`, za zgodą Kacpra). Liczby rekomendacji sprawdzone na main: DE szczyt 2027-07 +22,1%, PL 2027-07 +22,6%; 24 testy przechodzą. (A-007)
-- **Wdrożenie** na Streamlit Community Cloud: https://prognoza-piwo.streamlit.app, kod QR `docs/qr_aplikacja.png`; Claude klikał w przeglądarce Kacpra, logowanie i zgodę GitHub zrobił Kacper. (A-008)
+- **Wdrożenie** na Streamlit Community Cloud: https://prognoza-piwo.streamlit.app, kod QR `docs/qr_aplikacja.png` (A-008).

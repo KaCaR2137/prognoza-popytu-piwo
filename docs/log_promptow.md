@@ -113,3 +113,10 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
 :q
+
+### A-003 | 2026-12-08 | Kacper | Claude
+**Cel:** przegląd kodu i kontrola spełnienia wymogów zadania.
+**Polecenie (skrót):** weryfikować kod piszącego, zapisywać co potrzebne i kontrolować spełnienie wymogów.
+**Zmienione pliki:** docs/wymogi_checklista.md (nowy), docs/zalozenia.md (Z-02 zgodne z kodem), docs/log_promptow.md
+**Co wykorzystaliśmy:** checklista 18 wymogów ze statusem i 7 uwag do kodu (P1-P7) do poprawienia przez Copilota.
+**Weryfikacja:** `src/porownanie_metod.py` uruchomiony ponownie na czystym środowisku daje te same MAE/MAPE co `reports/wyniki_metod.csv` (różnica tylko HW PL w 4. miejscu po przecinku); aplikacja sprawdzona przez AppTest (DE, PL, horyzont 24) bez wyjątków; błędy P1 i P2 odtworzone na sztucznych plikach CSV.

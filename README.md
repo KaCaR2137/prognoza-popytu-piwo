@@ -24,6 +24,7 @@ python src/pobierz_dane.py       # pobiera szeregi Eurostatu do data/raw/
 python src/analiza_eksploracyjna.py  # zapisuje wykresy do reports/figures/
 python src/porownanie_metod.py   # porównuje prognozy na ostatnich 24 miesiącach
 streamlit run app.py             # uruchamia aplikację prognozowania
+python -m pytest                 # testy metod, rekomendacji i aplikacji
 ```
 
 Porównanie zapisuje metryki MAE/MAPE do `reports/wyniki_metod.csv` oraz wykres
@@ -34,7 +35,7 @@ prognoz dla każdego szeregu do `reports/figures/`.
 ```text
 app.py                  # interfejs Streamlit
 src/                    # wczytanie danych, metody, metryki, rekomendacja
-data/raw/               # pliki jak pobrane, nie edytować
+data/raw/               # szeregi z API Eurostatu zapisane przez src/pobierz_dane.py jako date,value; nie edytować ręcznie
 data/processed/         # szeregi date,value
 notebooks/              # analiza eksploracyjna
 tests/                  # testy (pytest)
@@ -42,6 +43,7 @@ docs/log_promptow.md    # prompty ChatGPT/Gemini, użycia Copilota i Claude
 docs/karty_zrodel/      # karta źródła dla każdego zbioru
 docs/zalozenia.md       # własne założenia, oddzielone od danych źródłowych
 docs/zasady_pracy_z_ai.md
+docs/wdrozenie.md       # wdrożenie na Streamlit Community Cloud i kod QR
 docs/zrzuty_copilot/    # zrzuty ekranu podpowiedzi Copilota do raportu i prezentacji
 ```
 

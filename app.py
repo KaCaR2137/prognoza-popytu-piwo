@@ -23,6 +23,7 @@ from prognozy import (  # noqa: E402
     naive_seasonal_forecast,
     sarima_forecast,
 )
+from rekomendacja import plan_produkcji, podsumowanie  # noqa: E402
 
 
 TEST_MONTHS = 24
@@ -57,9 +58,32 @@ st.set_page_config(
 )
 
 
+DATE_FORMATS = ("%Y-%m", "%Y-%m-%d", "%d.%m.%Y", "%m.%Y", "%Y/%m/%d", "%d/%m/%Y")
+
+
+def _parse_dates(raw_dates):
+    """Rozpoznaje format dat; polski Excel zapisuje dd.mm.rrrr (R1 z przeglądu, A-005)."""
+    text = raw_dates.astype(str).str.strip()
+    for date_format in DATE_FORMATS:
+        dates = pd.to_datetime(text, format=date_format, errors="coerce")
+        if not dates.isna().any():
+            return dates
+    return pd.to_datetime(text, errors="coerce", dayfirst=True)
+
+
 def parse_series_csv(file_bytes, file_name):
     """Wczytuje i waliduje miesięczny szereg z CSV."""
-    data = pd.read_csv(io.BytesIO(file_bytes))
+    # P2 z przeglądu (A-005): pliki z polskiego Excela mają często kodowanie
+    # cp1250, separator ";" i przecinek dziesiętny.
+    for encoding in ("utf-8-sig", "cp1250"):
+        try:
+            text = file_bytes.decode(encoding)
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        raise ValueError("Nie rozpoznano kodowania pliku (obsługiwane: UTF-8, Windows-1250).")
+    data = pd.read_csv(io.StringIO(text), sep=None, engine="python")
     data.columns = [str(column).strip().lower() for column in data.columns]
     renamed_columns = {
         "data": "date",
@@ -75,8 +99,16 @@ def parse_series_csv(file_bytes, file_name):
     if data.empty:
         raise ValueError("CSV nie zawiera żadnych obserwacji.")
 
-    dates = pd.to_datetime(data["date"], errors="coerce")
-    values = pd.to_numeric(data["value"], errors="coerce")
+    dates = _parse_dates(data["date"])
+    raw_values = data["value"]
+    if not pd.api.types.is_numeric_dtype(raw_values):
+        raw_values = (
+            raw_values.astype(str)
+            .str.replace("\u00a0", "", regex=False)
+            .str.replace(" ", "", regex=False)
+            .str.replace(",", ".", regex=False)
+        )
+    values = pd.to_numeric(raw_values, errors="coerce")
     if dates.isna().any():
         raise ValueError("Kolumna dat zawiera puste lub nieprawidłowe daty.")
     if values.isna().any() or not np.isfinite(values.to_numpy(dtype=float)).all():
@@ -182,7 +214,7 @@ def render_history_chart(series, label):
         yaxis_title="Indeks produkcji (2021=100)",
         margin={"l": 10, "r": 10, "t": 55, "b": 10},
     )
-    st.plotly_chart(figure, use_container_width=True)
+    st.plotly_chart(figure, width="stretch")
 
 
 def render_future_chart(series, forecast, method_name, label, rmse):
@@ -237,7 +269,7 @@ def render_future_chart(series, forecast, method_name, label, rmse):
         yaxis_title="Indeks produkcji (2021=100)",
         margin={"l": 10, "r": 10, "t": 55, "b": 10},
     )
-    st.plotly_chart(figure, use_container_width=True)
+    st.plotly_chart(figure, width="stretch")
 
 
 def render_metric_tiles(best_method, metrics, forecast):
@@ -251,7 +283,7 @@ def render_metric_tiles(best_method, metrics, forecast):
     if forecast_mean > 0:
         safety_stock_percent = 1.96 * rmse / forecast_mean * 100
         safety_value = f"{safety_stock_percent:.1f}%"
-        safety_delta = "1,96 × RMSE / średnia prognozy"
+        safety_delta = "1,96 × RMSE / średnia, poziom obsługi ok. 97,5%"
     else:
         safety_value = "N/D"
         safety_delta = "średnia prognozy musi być dodatnia"
@@ -261,6 +293,7 @@ def render_metric_tiles(best_method, metrics, forecast):
         "Najlepsza metoda",
         best_method,
         delta=f"MAPE {metrics[best_method]['MAPE']:.2f}%",
+        delta_color="off",
     )
     peak_column.metric(
         "Szczyt prognozy",
@@ -271,13 +304,16 @@ def render_metric_tiles(best_method, metrics, forecast):
         "Zapas bezpieczeństwa",
         safety_value,
         delta=safety_delta,
+        delta_color="off",
     )
 
 
-def render_recommendation(series, metrics, best_method):
+def render_recommendation(series, metrics, best_method, forecast):
     """Pokazuje szczytowe miesiące, ich odchylenie i uproszczony zapas bezpieczeństwa."""
-    monthly_means = series.groupby(series.index.month).mean()
-    overall_mean = series.mean()
+    # P5 z przeglądu (A-005): szczyty z ostatnich 5 lat, a nie od 1991.
+    recent = series.iloc[-60:]
+    monthly_means = recent.groupby(recent.index.month).mean()
+    overall_mean = recent.mean()
     peak_months = (
         monthly_means.sort_values(ascending=False)
         .head(3)
@@ -294,8 +330,8 @@ def render_recommendation(series, metrics, best_method):
     safety_stock = 1.96 * metrics[best_method]["RMSE"]
     st.markdown("### Rekomendacja planistyczna")
     st.write(
-        "Szczytowe miesiące wyznaczono na podstawie średniej historycznej "
-        "wartości dla każdego miesiąca kalendarzowego."
+        "Szczytowe miesiące wyznaczono ze średniej wartości każdego miesiąca "
+        "kalendarzowego w ostatnich 5 latach historii."
     )
     st.dataframe(
         peak_months.style.format(
@@ -311,11 +347,37 @@ def render_recommendation(series, metrics, best_method):
         f"**Zapas bezpieczeństwa:** {safety_stock:.2f} punktu indeksu "
         f"(1,96 × RMSE metody {best_method} na zbiorze walidacyjnym)."
     )
+    render_production_plan(series, forecast, metrics[best_method]["RMSE"])
     st.caption(
-        "To uproszczony bufor około ±95% przy założeniu "
-        "normalnego rozkładu błędów; podany w punktach indeksu, nie w hektolitrach. "
+        "To uproszczony, jednostronny bufor: przy normalnym rozkładzie błędów "
+        "pokrywa popyt w ok. 97,5% miesięcy (dla 95% byłoby 1,645 × RMSE). "
+        "Podany w punktach indeksu, nie w hektolitrach. "
         "Do decyzji produkcyjnych należy przeliczyć go na jednostki operacyjne "
         "i uwzględnić rzeczywisty czas dostawy."
+    )
+
+
+def render_production_plan(series, forecast, rmse):
+    """Pokazuje plan produkcji na horyzont prognozy (fragment od Claude, A-005)."""
+    plan = plan_produkcji(series, forecast, rmse)
+    st.markdown("#### Plan na kolejne miesiące")
+    st.write(podsumowanie(plan))
+    plan["Miesiąc"] = plan["Miesiąc"].dt.strftime("%Y-%m")
+    st.dataframe(
+        plan.style.format(
+            {
+                "Prognoza": "{:.1f}",
+                "Bufor": "{:.1f}",
+                "Plan z buforem": "{:.1f}",
+                "Odchylenie od bazy [%]": "{:+.1f}%",
+            }
+        ),
+        hide_index=True,
+        width="stretch",
+    )
+    st.caption(
+        "Sygnał: szczyt przy co najmniej +10%, dołek przy co najmniej −10% "
+        "wobec średniej z ostatnich 12 miesięcy (założenie własne Z-04)."
     )
 
 
@@ -397,7 +459,14 @@ def main():
     metrics = {}
     with st.spinner("Porównuję metody na ostatnich 24 miesiącach…"):
         for method_name in selected_methods:
-            metrics[method_name] = evaluate_method(values, dates, method_name)
+            try:
+                metrics[method_name] = evaluate_method(values, dates, method_name)
+            except ValueError as error:
+                # P1 z przeglądu (A-005): np. zero w okresie walidacji psuje MAPE.
+                st.warning(f"Metoda {method_name} pominięta: {error}")
+    if not metrics:
+        st.error("Żadna metoda nie dała wyniku dla tego szeregu.")
+        return
 
     best_method = min(metrics, key=lambda method: metrics[method]["MAPE"])
     with st.spinner(f"Tworzę prognozę na {horizon} miesięcy metodą {best_method}…"):
@@ -435,7 +504,7 @@ def main():
         label,
         metrics[best_method]["RMSE"],
     )
-    render_recommendation(series, metrics, best_method)
+    render_recommendation(series, metrics, best_method, future_forecast)
 
 
 if __name__ == "__main__":

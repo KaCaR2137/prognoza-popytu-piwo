@@ -113,7 +113,7 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
 
-### A-003 | 2026-12-08 | Kacper | Claude
+### A-004 | 2026-12-08 | Kacper | Claude
 **Cel:** przegląd kodu i kontrola spełnienia wymogów zadania.
 **Polecenie (skrót):** weryfikować kod piszącego, zapisywać co potrzebne i kontrolować spełnienie wymogów.
 **Zmienione pliki:** docs/wymogi_checklista.md (nowy), docs/zalozenia.md (Z-02 zgodne z kodem), docs/log_promptow.md

@@ -113,3 +113,13 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
 :q
+
+### A-003 | 2026-12-08 | Kacper | Claude
+**Prompt (dokładnie):**
+> Okej. Ze względu na ograniczoną ilość czasu będzie trzeba zrobić agenta/ów którzy będą nad tym pracować. Jeden będzie pisał kod Drugi go weryfikował i zapisywał co potrzebne i kontrolował spełnienie wymogów. Trzeci będzie robił notatki.
+**Zmienione pliki:** docs/notatki/README.md, docs/notatki/raport.md, docs/notatki/prezentacja.md, docs/notatki/dziennik.md, docs/notatki/do_uzupelnienia.md, docs/log_promptow.md
+**Co zrobiono:** Claude (wątek „notatki”) założył notatki pod rozdziały raportu i slajdy prezentacji, dziennik decyzji z numerami commitów oraz listę luk i niespójności. Fakty oddzielone od założeń i opinii oznaczeniami [F]/[Z]/[O].
+**Wynik:** 5 plików notatek; wykryte niespójności: okres testowy w kodzie inny niż w założeniu Z-02, zbłąkana linia `:q` w logu, brak ocen 1-5 i zrzutów Copilota.
+**Weryfikacja:** ponowne uruchomienie `src/porownanie_metod.py` i `src/analiza_eksploracyjna.py` 8.12.2026 dało te same MAE/MAPE i statystyki sezonowości co w C-002/C-003 (Holt-Winters PL różni się na 4. miejscu po przecinku). Wygenerowanych plików nie commitowano.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)

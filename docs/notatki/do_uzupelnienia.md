@@ -1,0 +1,21 @@
+# Do uzupełnienia przed oddaniem
+
+Stan na 8.12.2026 (commit `1dc9cfd`). Odhaczać `[x]` po zrobieniu.
+
+## Niespójności w repo
+
+- [ ] `docs/zalozenia.md` Z-02 mówi: trening do 2023-12, test 2024-01 do 2025-12, prognoza 12 mies. Kod (`src/porownanie_metod.py`) używa: trening do 2024-09, test 2024-10 do 2026-09 (ostatnie 24 mies.), a aplikacja horyzontu 6-24. Poprawić Z-02 albo kod.
+- [ ] `docs/log_promptow.md`: na końcu pliku zbłąkana linia `:q` (ślad po edytorze vim). Usunąć.
+- [ ] `docs/log_promptow.md`: C-005 stoi przed C-003 (kolejność wpisów).
+- [ ] Karty źródeł: „Data pobrania” i „Braki” DE wciąż „(uzupełnić)”; z C-001 wiadomo, że braków jest 0.
+
+## Brakujące elementy wymogów
+
+- [ ] Oceny przydatności 1-5 i numery commitów we wpisach C-001 do C-005.
+- [ ] Zrzuty ekranu Copilota (`docs/zrzuty_copilot/` pusty).
+- [ ] Prompty ChatGPT/Gemini: jest 1 (P-001, etap wyniki). Zasady wymagają min. 1 na każdym etapie (dane, EDA, metody, wyniki, rekomendacja) i min. 2 P na osobę.
+- [ ] Wpisy Emila i Dominika (każdy min. 2 × P i 1 × C wg `docs/zasady_pracy_z_ai.md`).
+- [ ] Testy w `tests/` (folder pusty; pytest jest w requirements).
+- [ ] Wdrożenie na Streamlit Community Cloud + kod QR.
+- [ ] Z-03: przeliczenie indeksu na hektolitry (opcjonalne).
+- [ ] Liczby z C-005 (lipiec 2027, +23,3%, zapas 11,8%) odtworzyć w aplikacji przed wpisaniem do raportu.

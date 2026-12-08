@@ -1,0 +1,21 @@
+# Dziennik projektu
+
+Chronologicznie: co zrobiono, jakie decyzje i problemy. Każdy wpis z commitem lub wpisem w logu promptów.
+
+## 2026-12-01
+
+- **Decyzja: dane.** Eurostat `sts_inpr_m`: DE C11.05 (piwo) + PL C11 (napoje). Odrzucone: FRED (licencja zakazuje ML), TTB USA (artefakt kwartalny), GUS (brak potwierdzonych miesięcznych danych o piwie). Problem: C11.05 dla PL pusty → PL z agregatu C11. (A-001)
+- **Decyzja: stos i forma.** Python + statsmodels + Streamlit; aplikacja publicznie na Streamlit Community Cloud, układ pod telefon, QR na prezentacji. (A-001)
+- **Szkielet repo**: README, karty źródeł, log promptów, założenia, zasady pracy z AI. (`e14d493`)
+- **Automatyczny log promptów**: `.github/copilot-instructions.md` każe Copilotowi dopisywać wpis C-xxx po każdej zmianie. (`ef26f85`, A-002) Zadziałało przy C-002 do C-005.
+- **Pobieranie danych** z API Eurostatu: DE 429 mies., PL 321 mies., 0 braków. (`187039b`, C-001)
+- **EDA**: 6 wykresów, sezonowość 0,838 DE / 0,856 PL. (`9fda567`, C-002)
+- **Porównanie metod** na 24 mies.: DE SARIMA 4,61%, PL naiwna sezonowa 6,11%. (`9fda567`, C-003)
+- **ChatGPT o przegranej Holt-Wintersa**: odpowiedź częściowo błędna (zakładała brak sezonowości i naiwną niesezonową), skorygowana na danych. (`56571ae`, P-001)
+- **Aplikacja Streamlit**: wybór szeregu, upload CSV, metody, horyzont 6-24, tabela metryk, prognoza, rekomendacja. (`c46b579`, C-004)
+- **Poprawki UI**: czytelność w trybie ciemnym, pasmo ±1,96·RMSE, 3 kafelki KPI. (`1dc9cfd`, C-005)
+
+## 2026-12-08
+
+- **Decyzja: podział pracy na 3 wątki Claude** (kod, weryfikacja i kontrola wymogów, notatki). Kluczowe fragmenty kodu nadal przez Copilota (wymóg zadania).
+- **Notatki** w `docs/notatki/`; Claude ponownie uruchomił `porownanie_metod.py` i `analiza_eksploracyjna.py`: wyniki zgodne z zapisanymi. (A-003)

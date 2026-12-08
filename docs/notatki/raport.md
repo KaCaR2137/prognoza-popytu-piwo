@@ -34,7 +34,7 @@ Układ zgodny z treścią zadania: problem, rozwiązanie AI, dane, technologie, 
 - [F] Metody (`src/prognozy.py`): naiwna sezonowa (ten sam miesiąc rok wcześniej), Holt-Winters (ExponentialSmoothing, trend addytywny, sezonowość multiplikatywna, okres 12), SARIMA (1,1,1)(1,1,1,12).
 - [F] Walidacja: ostatnie 24 mies. jako test (2024-10 do 2026-09), trening do 2024-09. Miary MAE i MAPE.
 - [F] Narzędzia pracy: VS Code + GitHub Copilot (Agent), GitHub (repo prywatne), ChatGPT, Claude.
-- [F] Hosting planowany: Streamlit Community Cloud, kod QR na prezentacji (jeszcze nie wdrożone).
+- [F] Hosting: Streamlit Community Cloud, https://prognoza-piwo.streamlit.app, aplikacja publiczna, Python 3.13; kod QR `docs/qr_aplikacja.png`. W chmurze te same liczby co lokalnie (A-008).
 
 ## 5. Wyniki (do rozdziału „rozwiązanie” lub osobno)
 

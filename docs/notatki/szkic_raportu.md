@@ -3,7 +3,7 @@
 **Przedmiot:** AI w logistyce, UWSB Merito
 **Zespół:** Kacper Barczak, Emil (nazwisko), Dominik (nazwisko)
 **Repozytorium:** https://github.com/KaCaR2137/prognoza-popytu-piwo
-**Aplikacja:** (link do Streamlit Cloud po wdrożeniu)
+**Aplikacja:** https://prognoza-piwo.streamlit.app
 
 > Szkic z 8.12.2026. Wszystkie liczby sprawdzone na `main` 8.12.2026. Miejsca `[ZRZUT]` i `[PROMPT]` do uzupełnienia. Docelowo 3-5 stron: przy wklejaniu do Worda skracać rozdział 5, jeśli wyjdzie za długo.
 
@@ -94,7 +94,7 @@ Każde użycie AI zapisaliśmy w `docs/log_promptow.md` (C-xxx Copilot, P-xxx Ch
 
 [PROMPT: P-002 i kolejne, po jednym na etap: dane, EDA, metody, rekomendacja]
 
-**Claude** posłużył do zaplanowania projektu, wyszukania i sprawdzenia źródeł danych i licencji, przeglądu kodu, testów i dokumentacji (wpisy A-001 do A-005).
+**Claude** posłużył do zaplanowania projektu, wyszukania i sprawdzenia źródeł danych i licencji, przeglądu kodu, napisania modułu rekomendacji i testów automatycznych (fragmenty oznaczone w kodzie komentarzem) oraz dokumentacji i wdrożenia (wpisy A-001 do A-009).
 
 **Ocena Copilota.** [do uzupełnienia przez zespół: oceny 1-5 z logu i 2-3 zdania. Propozycja: Copilot bardzo przyspiesza pisanie kodu, gdy polecenie jest precyzyjne (biblioteka, parametry, ścieżki); przy ogólnych poleceniach trzeba więcej poprawek; wymaga sprawdzania wyników, bo sam nie oceni, czy model ma sens.]
 

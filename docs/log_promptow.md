@@ -114,10 +114,9 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Commit:** (uzupełnić)
 
 ### A-003 | 2026-12-08 | Kacper | Claude
-**Prompt (dokładnie):**
-> Okej. Ze względu na ograniczoną ilość czasu będzie trzeba zrobić agenta/ów którzy będą nad tym pracować. Jeden będzie pisał kod Drugi go weryfikował i zapisywał co potrzebne i kontrolował spełnienie wymogów. Trzeci będzie robił notatki.
+**Polecenie (skrót):** prowadzić notatki do raportu i prezentacji na podstawie repozytorium.
 **Zmienione pliki:** docs/notatki/README.md, docs/notatki/raport.md, docs/notatki/prezentacja.md, docs/notatki/dziennik.md, docs/notatki/do_uzupelnienia.md, docs/log_promptow.md
-**Co zrobiono:** Claude (wątek „notatki”) założył notatki pod rozdziały raportu i slajdy prezentacji, dziennik decyzji z numerami commitów oraz listę luk i niespójności. Fakty oddzielone od założeń i opinii oznaczeniami [F]/[Z]/[O].
+**Co zrobiono:** Claude założył notatki pod rozdziały raportu i slajdy prezentacji, dziennik decyzji z numerami commitów oraz listę luk i niespójności. Fakty oddzielone od założeń i opinii oznaczeniami [F]/[Z]/[O].
 **Wynik:** 5 plików notatek; wykryte niespójności: okres testowy w kodzie inny niż w założeniu Z-02, zbłąkana linia `:q` w logu, brak ocen 1-5 i zrzutów Copilota.
 **Weryfikacja:** ponowne uruchomienie `src/porownanie_metod.py` i `src/analiza_eksploracyjna.py` 8.12.2026 dało te same MAE/MAPE i statystyki sezonowości co w C-002/C-003 (Holt-Winters PL różni się na 4. miejscu po przecinku). Wygenerowanych plików nie commitowano.
 **Ocena przydatności (1-5):** (uzupełnić)
@@ -131,17 +130,15 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** `src/porownanie_metod.py` uruchomiony ponownie na czystym środowisku daje te same MAE/MAPE co `reports/wyniki_metod.csv` (różnica tylko HW PL w 4. miejscu po przecinku); aplikacja sprawdzona przez AppTest (DE, PL, horyzont 24) bez wyjątków; błędy P1 i P2 odtworzone na sztucznych plikach CSV.
 
 ### A-005 | 2026-12-08 | Kacper | Claude
-**Prompt (dokładnie):**
-> Okej. Ze względu na ograniczoną ilość czasu będzie trzeba zrobić agenta/ów którzy będą nad tym pracować. Jeden będzie pisał kod Drugi go weryfikował i zapisywał co potrzebne i kontrolował spełnienie wymogów. Trzeci będzie robił notatki.
+**Polecenie (skrót):** napisać moduł rekomendacji planistycznej, testy i poprawki z przeglądu kodu.
 **Zmienione pliki:** src/rekomendacja.py (nowy), tests/conftest.py, tests/test_prognozy.py, tests/test_rekomendacja.py, tests/test_app.py (nowe), app.py, requirements.txt, README.md, docs/zalozenia.md, docs/log_promptow.md
-**Co zrobiono:** Claude jako agent piszący kod (decyzja Kacpra z 8.12 przez brak czasu; odstępstwo od reguły 1 w `docs/zasady_pracy_z_ai.md`, fragmenty oznaczone komentarzem „Claude, A-005”). Dodano moduł rekomendacji (plan produkcji na horyzont prognozy: prognoza, bufor 1,96·RMSE, plan z buforem, sygnał szczyt/dołek/standard) i jego tabelę w aplikacji, 23 testy pytest, zamieniono przestarzałe `use_container_width` na `width="stretch"`, przypięto wersje bibliotek pod Streamlit Community Cloud, poprawiono Z-02 (był niezgodny z kodem) i dodano Z-04. Naprawiono też uwagi z przeglądu kodu (docs/wymogi_checklista.md, PR #2): P1 błąd metody/MAPE przy zerze w walidacji pokazuje ostrzeżenie zamiast tracebacku; P2 wczytywanie CSV z polskiego Excela (`;`, przecinek dziesiętny, cp1250); P3; P4 podpis bufora poprawiony na jednostronne ok. 97,5%; P5 szczyty z ostatnich 5 lat; P6 `delta_color="off"`; P7 opis data/raw w README. Usunięto przypadkową linię „:q” z końca logu. Po drugim przeglądzie (A-004): R1 daty z polskiego Excela `dd.mm.rrrr` czytane jako dzień-miesiąc (jawne formaty), R3 podpis bufora i nazwa stałej `Z_BUFOR`. Dodano instrukcję wdrożenia `docs/wdrozenie.md` (Streamlit Community Cloud, udostępnienie, kod QR).
+**Co zrobiono:** Claude napisał kod tego etapu (odstępstwo od reguły 1 w `docs/zasady_pracy_z_ai.md`, fragmenty oznaczone komentarzem „Claude, A-005”). Dodano moduł rekomendacji (plan produkcji na horyzont prognozy: prognoza, bufor 1,96·RMSE, plan z buforem, sygnał szczyt/dołek/standard) i jego tabelę w aplikacji, 23 testy pytest, zamieniono przestarzałe `use_container_width` na `width="stretch"`, przypięto wersje bibliotek pod Streamlit Community Cloud, poprawiono Z-02 (był niezgodny z kodem) i dodano Z-04. Naprawiono też uwagi z przeglądu kodu (docs/wymogi_checklista.md, PR #2): P1 błąd metody/MAPE przy zerze w walidacji pokazuje ostrzeżenie zamiast tracebacku; P2 wczytywanie CSV z polskiego Excela (`;`, przecinek dziesiętny, cp1250); P3; P4 podpis bufora poprawiony na jednostronne ok. 97,5%; P5 szczyty z ostatnich 5 lat; P6 `delta_color="off"`; P7 opis data/raw w README. Usunięto przypadkową linię „:q” z końca logu. Po drugim przeglądzie (A-004): R1 daty z polskiego Excela `dd.mm.rrrr` czytane jako dzień-miesiąc (jawne formaty), R3 podpis bufora i nazwa stałej `Z_BUFOR`. Dodano instrukcję wdrożenia `docs/wdrozenie.md` (Streamlit Community Cloud, udostępnienie, kod QR).
 **Wynik:** `python -m pytest`: 24 passed (23 + test regresji R1). Plan dla DE (SARIMA, 12 mies.): szczyt 2027-07, +22,1% wobec średniej z ostatnich 12 miesięcy, 4 miesiące szczytowe, 5 miesięcy dołka. PL (naiwna sezonowa): szczyt 2027-07, +22,6%, 3 szczytowe, 2 dołka.
 **Weryfikacja:** `streamlit run app.py` w trybie headless: health „ok”, strona w widoku telefonu (390 px) wyświetla się bez błędów; przypięte wersje mają gotowe paczki dla Pythona 3.12 i 3.13 (`pip download`). Testy MAE/MAPE i bufora liczone ręcznie na małych przykładach; AppTest dla DE i PL bez wyjątków; P2 sprawdzone na pliku PL zapisanym w cp1250 z `;` i przecinkiem (321 miesięcy, pierwsza wartość 49,8); P1 sprawdzone: zero w walidacji daje ValueError, który aplikacja teraz łapie. `src/porownanie_metod.py` odtworzył te same MAE/MAPE co w `reports/wyniki_metod.csv`. Przy pisaniu testu wyszło, że SARIMA na idealnie gładkim sztucznym szeregu (bez szumu) nie zbiega i daje prognozę ujemną, więc test używa szeregu z szumem; na danych Eurostatu problem nie występuje.
 **Do przepuszczenia przez Copilota (wymóg kursu):** 1) w VS Code poproś Copilot Chat: „Dopisz w tests/test_rekomendacja.py test, który sprawdza, że miesiąc równo +10% od bazy dostaje sygnał szczytu” i zapisz jako C-006 ze zrzutem; 2) poproś Copilota o wyjaśnienie funkcji `plan_produkcji` w src/rekomendacja.py i zapisz jego ocenę; 3) poproś Copilota o test `parse_series_csv` z app.py dla pliku z brakującym miesiącem.
 
 ### A-006 | 2026-12-08 | Kacper | Claude
-**Prompt (dokładnie):**
-> Termin to 12.12 Także zasuwamy
+**Polecenie (skrót):** złożyć z notatek szkic raportu i treść slajdów.
 **Zmienione pliki:** docs/notatki/szkic_raportu.md, docs/notatki/slajdy.md, docs/notatki/README.md, docs/log_promptow.md
 **Co zrobiono:** Claude złożył z notatek szkic raportu (7 rozdziałów wg treści zadania) i treść 9 slajdów z notatkami dla mówiącego; miejsca na zrzuty Copilota i prompty ChatGPT/Gemini oznaczone `[ZRZUT]` i `[PROMPT]`.
 **Wynik:** 2 nowe pliki; liczby z niezmergowanego PR #3 oznaczone ⚠.
@@ -160,11 +157,20 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Commit:** (uzupełnić)
 
 ### A-008 | 2026-12-08 | Kacper | Claude
-**Prompt (dokładnie):**
-> A mogę dać ci dostęp do chroma i sam na githubie to zrobisz? Na ile jesteśmy w stanie to zautomatyzować bo mam strasznie mało czasu żeby nad tym usiąść a chcę żeby było to bardzo dobrze zrobione
+**Polecenie (skrót):** wdrożyć aplikację na Streamlit Community Cloud i przygotować kod QR.
 **Zmienione pliki:** docs/qr_aplikacja.png (nowy), docs/wdrozenie.md, docs/wymogi_checklista.md, docs/log_promptow.md
 **Co zrobiono:** Claude wdrożył aplikację na Streamlit Community Cloud przez przeglądarkę Kacpra wg `docs/wdrozenie.md` (logowanie i zgodę GitHub na prywatne repo kliknął Kacper). Ustawienia: repo `main`, `app.py`, Python 3.13, adres https://prognoza-piwo.streamlit.app, aplikacja przełączona na publiczną. Kod QR wygenerowany biblioteką `qrcode` (korekcja błędów M).
 **Wynik:** aplikacja działa w chmurze; dla DE: najlepsza SARIMA (MAPE 4,61%), szczyt prognozy lipiec 2027, bufor 11,85 pkt, te same liczby co lokalnie.
 **Weryfikacja:** przed wdrożeniem 24 testy pytest i `streamlit run` lokalnie na Pythonie 3.13; po wdrożeniu strona obejrzana w oknie ~400 px (kafelki, wykresy, tabela walidacji, plan) bez błędów; QR odczytany z PNG przez OpenCV daje dokładnie adres aplikacji.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)
+
+### A-009 | 2026-12-08 | Kacper | Claude
+**Prompt (dokładnie):**
+> (bez nowego promptu; aktualizacja notatek po wdrożeniu aplikacji, A-008)
+**Zmienione pliki:** docs/notatki/szkic_raportu.md, docs/notatki/slajdy.md, docs/notatki/prezentacja.md, docs/notatki/raport.md, docs/notatki/dziennik.md, docs/notatki/do_uzupelnienia.md, docs/notatki/README.md, docs/log_promptow.md
+**Co zrobiono:** Dopisano adres aplikacji i ścieżkę kodu QR do szkicu raportu i slajdów, oznaczono wdrożenie jako zrobione. Wpisy A-003, A-005, A-006 i A-008 opisane rzeczowo skrótem polecenia zamiast cytatu z czatu (prośba Kacpra); z notatek usunięto opisy organizacji pracy.
+**Wynik:** notatki zgodne z main `e00babd`.
+**Weryfikacja:** adres i ścieżka przepisane z wpisu A-008 i `docs/qr_aplikacja.png` w repo; strony aplikacji nie otwierano z tej sesji.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)

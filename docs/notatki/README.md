@@ -1,6 +1,6 @@
 # Notatki do raportu i prezentacji
 
-Materiał roboczy, z którego składamy raport (3-5 stron) i prezentację (5-10 min). Prowadzi Claude na podstawie historii commitów i plików w repo; zespół poprawia i uzupełnia.
+Materiał roboczy, z którego składamy raport (3-5 stron) i prezentację (5-10 min). Przygotowuje Claude na podstawie historii commitów i plików w repo; zespół poprawia i uzupełnia.
 
 | Plik | Co zawiera |
 | --- | --- |
@@ -18,4 +18,4 @@ Materiał roboczy, z którego składamy raport (3-5 stron) i prezentację (5-10 
 - **[O]** opinia, interpretacja lub propozycja do raportu; do potwierdzenia przez zespół.
 - **(sprawdzone: data)** Claude sam uruchomił kod i dostał ten sam wynik.
 
-Termin oddania: **12.12.2026**. Stan notatek: `main` na `92b1608` (PR #1-#3 zmergowane, 8.12.2026).
+Termin oddania: **12.12.2026**. Stan notatek: `main` na `e00babd` (8.12.2026).

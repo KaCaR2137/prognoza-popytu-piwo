@@ -26,7 +26,7 @@ Wymagane elementy z zadania: problem, demo, funkcje AI, kod z Copilotem, ocena C
 
 ## Do przygotowania
 
-- Wdrożenie na Streamlit Community Cloud i kod QR (jeszcze nie zrobione).
+- [x] Wdrożenie: https://prognoza-piwo.streamlit.app, kod QR w `docs/qr_aplikacja.png` (A-008).
 - Zrzuty ekranu Copilota do `docs/zrzuty_copilot/` (folder pusty).
 - Plik CSV do demo uploadu.
 - Podział mówienia: kto prowadzi które slajdy (Kacper / Emil / Dominik).

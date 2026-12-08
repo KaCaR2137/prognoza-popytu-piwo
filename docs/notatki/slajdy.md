@@ -8,7 +8,7 @@
 
 - Prognozowanie sezonowego popytu: piwo (Niemcy) i napoje (Polska)
 - Kacper Barczak, Emil, Dominik · AI w logistyce, UWSB Merito
-- **[KOD QR do aplikacji]**
+- **[KOD QR: `docs/qr_aplikacja.png`]** · https://prognoza-piwo.streamlit.app
 
 *Mówi:* „Zeskanujcie kod, aplikację zobaczycie na telefonie w trakcie prezentacji.” (20 s)
 

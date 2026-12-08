@@ -168,3 +168,13 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** przed wdrożeniem 24 testy pytest i `streamlit run` lokalnie na Pythonie 3.13; po wdrożeniu strona obejrzana w oknie ~400 px (kafelki, wykresy, tabela walidacji, plan) bez błędów; QR odczytany z PNG przez OpenCV daje dokładnie adres aplikacji.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
+
+### A-009 | 2026-12-08 | Kacper | Claude
+**Prompt (dokładnie):**
+> (bez nowego promptu; aktualizacja notatek po wdrożeniu aplikacji, A-008)
+**Zmienione pliki:** docs/notatki/szkic_raportu.md, docs/notatki/slajdy.md, docs/notatki/prezentacja.md, docs/notatki/raport.md, docs/notatki/dziennik.md, docs/notatki/do_uzupelnienia.md, docs/notatki/README.md, docs/log_promptow.md
+**Co zrobiono:** Dopisano adres aplikacji i ścieżkę kodu QR do szkicu raportu i slajdów, oznaczono wdrożenie jako zrobione.
+**Wynik:** notatki zgodne z main `e00babd`.
+**Weryfikacja:** adres i ścieżka przepisane z wpisu A-008 i `docs/qr_aplikacja.png` w repo; strony aplikacji nie otwierano z tej sesji.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)

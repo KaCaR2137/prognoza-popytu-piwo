@@ -16,7 +16,7 @@ Stan na 8.12.2026 (commit `92b1608`). Odhaczać `[x]` po zrobieniu.
 - [ ] Prompty ChatGPT/Gemini: jest 1 (P-001, etap wyniki). Zasady wymagają min. 1 na każdym etapie (dane, EDA, metody, wyniki, rekomendacja) i min. 2 P na osobę.
 - [ ] Wpisy Emila i Dominika (każdy min. 2 × P i 1 × C wg `docs/zasady_pracy_z_ai.md`).
 - [x] Testy w `tests/`: 24 testy pytest, przechodzą.
-- [ ] Wdrożenie na Streamlit Community Cloud + kod QR.
+- [x] Wdrożenie na Streamlit Community Cloud + kod QR (A-008).
 - [ ] Z-03: przeliczenie indeksu na hektolitry (opcjonalne).
 - [x] Liczby z C-005 (+23,3%, zapas 11,8%) nieaktualne po PR #3; w szkicu raportu są nowe, sprawdzone na main (DE +22,1%, PL +22,6%).
 

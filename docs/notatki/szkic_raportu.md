@@ -3,7 +3,7 @@
 **Przedmiot:** AI w logistyce, UWSB Merito
 **Zespół:** Kacper Barczak, Emil (nazwisko), Dominik (nazwisko)
 **Repozytorium:** https://github.com/KaCaR2137/prognoza-popytu-piwo
-**Aplikacja:** (link do Streamlit Cloud po wdrożeniu)
+**Aplikacja:** https://prognoza-piwo.streamlit.app
 
 > Szkic z 8.12.2026. Wszystkie liczby sprawdzone na `main` 8.12.2026. Miejsca `[ZRZUT]` i `[PROMPT]` do uzupełnienia. Docelowo 3-5 stron: przy wklejaniu do Worda skracać rozdział 5, jeśli wyjdzie za długo.
 

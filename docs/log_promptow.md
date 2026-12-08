@@ -123,3 +123,13 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** ponowne uruchomienie `src/porownanie_metod.py` i `src/analiza_eksploracyjna.py` 8.12.2026 dało te same MAE/MAPE i statystyki sezonowości co w C-002/C-003 (Holt-Winters PL różni się na 4. miejscu po przecinku). Wygenerowanych plików nie commitowano.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
+
+### A-006 | 2026-12-08 | Kacper | Claude
+**Prompt (dokładnie):**
+> Termin to 12.12 Także zasuwamy
+**Zmienione pliki:** docs/notatki/szkic_raportu.md, docs/notatki/slajdy.md, docs/notatki/README.md, docs/log_promptow.md
+**Co zrobiono:** Claude złożył z notatek szkic raportu (7 rozdziałów wg treści zadania) i treść 9 slajdów z notatkami dla mówiącego; miejsca na zrzuty Copilota i prompty ChatGPT/Gemini oznaczone `[ZRZUT]` i `[PROMPT]`.
+**Wynik:** 2 nowe pliki; liczby z niezmergowanego PR #3 oznaczone ⚠.
+**Weryfikacja:** liczby MAE/MAPE i sezonowości z ponownego uruchomienia skryptów (A-003); obliczenia +46% (157,66/107,89) i +70% (104,80/61,81) policzone ręcznie. Linków statsmodels i Eurostat databrowser nie udało się sprawdzić (brak dostępu z sesji), więc ich nie wpisano.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)

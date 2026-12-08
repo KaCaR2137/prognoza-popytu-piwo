@@ -113,6 +113,16 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
 
+### A-003 | 2026-12-08 | Kacper | Claude
+**Prompt (dokładnie):**
+> Okej. Ze względu na ograniczoną ilość czasu będzie trzeba zrobić agenta/ów którzy będą nad tym pracować. Jeden będzie pisał kod Drugi go weryfikował i zapisywał co potrzebne i kontrolował spełnienie wymogów. Trzeci będzie robił notatki.
+**Zmienione pliki:** docs/notatki/README.md, docs/notatki/raport.md, docs/notatki/prezentacja.md, docs/notatki/dziennik.md, docs/notatki/do_uzupelnienia.md, docs/log_promptow.md
+**Co zrobiono:** Claude (wątek „notatki”) założył notatki pod rozdziały raportu i slajdy prezentacji, dziennik decyzji z numerami commitów oraz listę luk i niespójności. Fakty oddzielone od założeń i opinii oznaczeniami [F]/[Z]/[O].
+**Wynik:** 5 plików notatek; wykryte niespójności: okres testowy w kodzie inny niż w założeniu Z-02, zbłąkana linia `:q` w logu, brak ocen 1-5 i zrzutów Copilota.
+**Weryfikacja:** ponowne uruchomienie `src/porownanie_metod.py` i `src/analiza_eksploracyjna.py` 8.12.2026 dało te same MAE/MAPE i statystyki sezonowości co w C-002/C-003 (Holt-Winters PL różni się na 4. miejscu po przecinku). Wygenerowanych plików nie commitowano.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)
+
 ### A-004 | 2026-12-08 | Kacper | Claude
 **Cel:** przegląd kodu i kontrola spełnienia wymogów zadania.
 **Polecenie (skrót):** weryfikować kod piszącego, zapisywać co potrzebne i kontrolować spełnienie wymogów.
@@ -128,3 +138,13 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Wynik:** `python -m pytest`: 24 passed (23 + test regresji R1). Plan dla DE (SARIMA, 12 mies.): szczyt 2027-07, +22,1% wobec średniej z ostatnich 12 miesięcy, 4 miesiące szczytowe, 5 miesięcy dołka. PL (naiwna sezonowa): szczyt 2027-07, +22,6%, 3 szczytowe, 2 dołka.
 **Weryfikacja:** `streamlit run app.py` w trybie headless: health „ok”, strona w widoku telefonu (390 px) wyświetla się bez błędów; przypięte wersje mają gotowe paczki dla Pythona 3.12 i 3.13 (`pip download`). Testy MAE/MAPE i bufora liczone ręcznie na małych przykładach; AppTest dla DE i PL bez wyjątków; P2 sprawdzone na pliku PL zapisanym w cp1250 z `;` i przecinkiem (321 miesięcy, pierwsza wartość 49,8); P1 sprawdzone: zero w walidacji daje ValueError, który aplikacja teraz łapie. `src/porownanie_metod.py` odtworzył te same MAE/MAPE co w `reports/wyniki_metod.csv`. Przy pisaniu testu wyszło, że SARIMA na idealnie gładkim sztucznym szeregu (bez szumu) nie zbiega i daje prognozę ujemną, więc test używa szeregu z szumem; na danych Eurostatu problem nie występuje.
 **Do przepuszczenia przez Copilota (wymóg kursu):** 1) w VS Code poproś Copilot Chat: „Dopisz w tests/test_rekomendacja.py test, który sprawdza, że miesiąc równo +10% od bazy dostaje sygnał szczytu” i zapisz jako C-006 ze zrzutem; 2) poproś Copilota o wyjaśnienie funkcji `plan_produkcji` w src/rekomendacja.py i zapisz jego ocenę; 3) poproś Copilota o test `parse_series_csv` z app.py dla pliku z brakującym miesiącem.
+
+### A-006 | 2026-12-08 | Kacper | Claude
+**Prompt (dokładnie):**
+> Termin to 12.12 Także zasuwamy
+**Zmienione pliki:** docs/notatki/szkic_raportu.md, docs/notatki/slajdy.md, docs/notatki/README.md, docs/log_promptow.md
+**Co zrobiono:** Claude złożył z notatek szkic raportu (7 rozdziałów wg treści zadania) i treść 9 slajdów z notatkami dla mówiącego; miejsca na zrzuty Copilota i prompty ChatGPT/Gemini oznaczone `[ZRZUT]` i `[PROMPT]`.
+**Wynik:** 2 nowe pliki; liczby z niezmergowanego PR #3 oznaczone ⚠.
+**Weryfikacja:** liczby MAE/MAPE i sezonowości z ponownego uruchomienia skryptów (A-003); obliczenia +46% (157,66/107,89) i +70% (104,80/61,81) policzone ręcznie. Linków statsmodels i Eurostat databrowser nie udało się sprawdzić (brak dostępu z sesji), więc ich nie wpisano.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)

@@ -112,7 +112,6 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** Streamlit AppTest wykonał aplikację bez wyjątków (0), sprawdzono domyślny szereg niemiecki i tabele; serwer `streamlit run app.py` zwrócił health `ok`. Wczytanie lokalnego szeregu DE (429 miesięcy) i parsowanie przykładowego CSV `data,wartość` (48 miesięcy) przeszły test.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
-:q
 
 ### A-003 | 2026-12-08 | Kacper | Claude
 **Cel:** przegląd kodu i kontrola spełnienia wymogów zadania.

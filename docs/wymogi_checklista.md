@@ -24,7 +24,7 @@ Legenda: ✅ spełnione · 🟡 częściowo · ❌ brak. Każdy status poparty t
 | W15 | Oddzielenie danych źródłowych od założeń | 🟡 | `docs/zalozenia.md` istnieje. Z-02 był sprzeczny z kodem, poprawione w tym PR. Z-03 otwarte. Aplikacja nie oznacza jeszcze, co jest założeniem (np. Z-01 „produkcja = popyt”) |
 | W16 | Raport 3-5 stron | ❌ | Brak. Sekcje: problem, rozwiązanie AI, dane, technologie, przykłady Copilota, problemy, wnioski |
 | W17 | Prezentacja 5-10 min | ❌ | Brak. Elementy: problem, demo, funkcje AI, kod z Copilotem, ocena Copilota |
-| W18 | Oceny przydatności i commity w logu Copilota | 🟡 | We wszystkich wpisach C-001…C-005 pola „Ocena (1-5)” i „Commit” = „(uzupełnić)”. Wpisy C są nie po kolei (C-005 przed C-003) |
+| W18 | Oceny przydatności i commity w logu Copilota | 🟡 | We wszystkich wpisach C-001…C-005 pola „Ocena (1-5)” i „Commit” = „(uzupełnić)”. Wpisy C są nie po kolei (C-005 przed C-003). Usunięta zbłąkana linia `:q` (pozostałość z vim) na końcu logu |
 
 ## 2. Przegląd kodu (stan `1dc9cfd`)
 

@@ -174,3 +174,12 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** adres i ścieżka przepisane z wpisu A-008 i `docs/qr_aplikacja.png` w repo; strony aplikacji nie otwierano z tej sesji.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
+
+### A-010 | 2026-12-10 | Kacper | Claude
+**Polecenie (skrót):** dokładna instrukcja do prezentacji i odpowiedzi na potencjalne pytania.
+**Zmienione pliki:** docs/notatki/instrukcja_prezentacji.md, docs/notatki/pytania_i_odpowiedzi.md, docs/notatki/demo_upload.csv (nowe), docs/notatki/slajdy.md, docs/notatki/README.md, docs/log_promptow.md
+**Co zrobiono:** Instrukcja prezentacji (przygotowanie, podział slajdów między osoby, scenariusz demo krok po kroku, plan B), 30 pytań z odpowiedziami oraz plik CSV do pokazania uploadu (ostatnie 60 mies. szeregu PL z `data/raw/`, zapisane w formacie polskiego Excela).
+**Wynik:** dla `demo_upload.csv` aplikacja wybiera Holt-Wintersa (MAPE 5,76%; naiwna sezonowa 6,11%, SARIMA 11,06%). Bufor 1,96·RMSE: DE 11,85 pkt, PL 15,52 pkt.
+**Weryfikacja:** `parse_series_csv` z `app.py` wczytuje plik demo (60 mies., 2021-10 do 2026-09); metryki z `evaluate_method` na `main` `079d80d`. Odpowiedzi oparte na kodzie i wpisach w logu; aplikacji w chmurze z tej sesji nie otwierano.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)

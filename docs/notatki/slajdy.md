@@ -1,6 +1,6 @@
 # Slajdy: treść i notatki dla mówiącego (ok. 8 min)
 
-> Szkic z 8.12.2026. Liczby sprawdzone na `main` 8.12.2026. Kto mówi: do ustalenia (propozycja w nawiasie).
+> Szkic z 8.12.2026. Liczby sprawdzone na `main` 8.12.2026. Kto mówi: propozycja w nawiasie, szczegóły w [instrukcja_prezentacji.md](instrukcja_prezentacji.md).
 
 ---
 
@@ -14,7 +14,7 @@
 
 ---
 
-## Slajd 2. Problem: lato kontra zima
+## Slajd 2. Problem: lato kontra zima (Kacper)
 
 - Browar planuje produkcję, surowce i zmiany z wyprzedzeniem
 - Niemcy: lipiec 157,7 vs luty 107,9 pkt indeksu, **szczyt +46%**
@@ -27,7 +27,7 @@
 
 ---
 
-## Slajd 3. Dane
+## Slajd 3. Dane (Emil)
 
 - Eurostat, indeks produkcji 2021 = 100
 - Niemcy, piwo: 1991-2026, 429 miesięcy
@@ -39,7 +39,7 @@
 
 ---
 
-## Slajd 4. Trzy metody, jeden test
+## Slajd 4. Trzy metody, jeden test (Kacper)
 
 | | Niemcy MAPE | Polska MAPE |
 | --- | --- | --- |
@@ -54,7 +54,7 @@
 
 ---
 
-## Slajd 5. DEMO (Kacper prowadzi, druga osoba trzyma telefon)
+## Slajd 5. DEMO (Kacper mówi, Dominik obsługuje laptop)
 
 1. Niemcy: kafelki (najlepsza metoda, szczyt, bufor)
 2. Tabela metryk ✅
@@ -67,7 +67,7 @@
 
 ---
 
-## Slajd 6. Gdzie jest AI
+## Slajd 6. Gdzie jest AI (Emil)
 
 - **Modele:** SARIMA, Holt-Winters, naiwna sezonowa (statsmodels)
 - **Copilot:** cały kod z poleceń w języku naturalnym
@@ -79,7 +79,7 @@
 
 ---
 
-## Slajd 7. Kod z Copilotem
+## Slajd 7. Kod z Copilotem (Kacper)
 
 - Lewa strona: prompt C-003 („Napisz moduł src/prognozy.py z funkcjami dla trzech metod…”)
 - Prawa strona: wygenerowana funkcja `sarima_forecast`
@@ -90,7 +90,7 @@
 
 ---
 
-## Slajd 8. Ocena Copilota i AI
+## Slajd 8. Ocena Copilota i AI (Dominik)
 
 - ✅ Szybkość: od promptu do działającego skryptu w minuty
 - ✅ Sam testował (AppTest) i dopisywał log
@@ -101,7 +101,7 @@
 
 ---
 
-## Slajd 9. Wnioski
+## Slajd 9. Wnioski (Dominik)
 
 1. Sezonowość 46-70% → planowanie musi być sezonowe
 2. Metodę dobieramy do szeregu, prosta metoda jako punkt odniesienia

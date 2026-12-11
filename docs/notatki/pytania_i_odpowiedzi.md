@@ -1,6 +1,6 @@
 # Pytania prowadzącego: gotowe odpowiedzi
 
-Krótko, 2-3 zdania na odpowiedź. Jeśli nie znasz odpowiedzi: „Tego nie sprawdzaliśmy, to dobry kierunek rozwoju” jest lepsze niż zgadywanie. Liczby sprawdzone na `main` (10.12.2026).
+Odpowiadamy krótko. Jeśli nie znasz odpowiedzi, lepiej powiedzieć „tego nie sprawdzaliśmy” niż zgadywać.
 
 ## Problem i dane
 
@@ -8,13 +8,13 @@ Krótko, 2-3 zdania na odpowiedź. Jeśli nie znasz odpowiedzi: „Tego nie spra
 Eurostat nie publikuje miesięcznych danych o produkcji samego piwa dla Polski (kategoria C11.05 jest pusta, sprawdzone 1.12.2026). Dlatego piwo bierzemy z Niemiec, a dla Polski agregat wszystkich napojów C11, żeby sprawdzić, czy wnioski się przenoszą.
 
 **2. To produkcja, a nie popyt. Czy to nie błąd?**
-To świadome założenie Z-01, zapisane w `docs/zalozenia.md`. Publicznych miesięcznych danych o sprzedaży piwa z jasną licencją nie ma, a w skali miesiąca produkcja browaru nadąża za sprzedażą. W raporcie opisujemy to jako ograniczenie.
+Tak założyliśmy (Z-01 w `docs/zalozenia.md`). Publicznych miesięcznych danych o sprzedaży piwa z jasną licencją nie ma, a w skali miesiąca produkcja browaru nadąża za sprzedażą. W raporcie opisujemy to jako ograniczenie.
 
 **3. Co to jest indeks 2021 = 100?**
-Wolumen produkcji przeliczony tak, że średnia z 2021 roku to 100. Wartość 120 oznacza produkcję o 20% wyższą niż średnio w 2021. To nie są hektolitry; przeliczenie na hektolitry dla konkretnego browaru (założenie Z-03) to kierunek rozwoju.
+Wolumen produkcji przeliczony tak, że średnia z 2021 roku to 100. Wartość 120 oznacza produkcję o 20% wyższą niż średnio w 2021. To nie są hektolitry.
 
 **4. Jakie są licencje danych?**
-Eurostat pozwala na ponowne wykorzystanie, także komercyjne, pod warunkiem podania źródła. Opisane w kartach źródeł w `docs/karty_zrodel/`.
+Można ich używać, także komercyjnie, jeśli podamy źródło (karty źródeł w `docs/karty_zrodel/`).
 
 **5. Czy w danych były braki albo błędy?**
 Braków nie ma: 429 miesięcy dla Niemiec (1991-01 do 2026-09) i 321 dla Polski (2000-01 do 2026-09). Ostatnie miesiące mają status wstępny i Eurostat może je jeszcze skorygować.
@@ -31,10 +31,10 @@ Z dekompozycji sezonowej: siła sezonowości wynosi 0,838 dla Niemiec i 0,856 dl
 Naiwna sezonowa („ten sam miesiąc rok temu”) to punkt odniesienia, który każdy model musi pobić. Holt-Winters i SARIMA to standardowe metody dla szeregów miesięcznych z trendem i sezonowością.
 
 **9. Dlaczego nie sieci neuronowe / uczenie maszynowe?**
-Mamy 321-429 obserwacji miesięcznych, to za mało dla sieci neuronowych. Przy tak regularnej sezonowości metody statystyczne są standardem, łatwiej je wyjaśnić planiście, a nasze wyniki pokazują, że nawet prosta metoda jest trudna do pobicia.
+Mamy 321-429 obserwacji miesięcznych, to raczej za mało dla sieci neuronowych. Przy tak regularnej sezonowości metody statystyczne wystarczają i łatwiej je wyjaśnić planiście.
 
 **10. Jak dobraliście parametry SARIMA (1,1,1)(1,1,1,12)?**
-To typowy, z góry ustalony rząd modelu dla miesięcznych danych sezonowych. Nie szukaliśmy parametrów automatycznie (np. po kryterium AIC). Automatyczny dobór to naturalny następny krok.
+To typowy, z góry ustalony rząd modelu dla miesięcznych danych sezonowych. Nie szukaliśmy parametrów automatycznie, np. po kryterium AIC; to byśmy dodali w następnej wersji.
 
 **11. Czemu Holt-Winters ma sezonowość multiplikatywną?**
 Zakładamy, że wahania sezonowe rosną i maleją razem z poziomem produkcji (procentowo, a nie o stałą liczbę). Dlatego aplikacja wyłącza Holt-Wintersa, gdy w pliku są zera albo wartości ujemne.
@@ -51,13 +51,13 @@ Raczej nie: przy jednym okresie testowym tak mała różnica może być przypadk
 Ostatnie 24 miesiące (2024-10 do 2026-09) odcinamy jako test. Model uczy się na danych do 2024-09, prognozuje 24 miesiące i porównujemy to z rzeczywistością. 24 miesiące to dwa pełne sezony.
 
 **15. Czym się różni MAE od MAPE?**
-MAE to średni błąd w punktach indeksu, czyli w jednostkach danych. MAPE to średni błąd w procentach, więc można porównać szeregi o różnej skali, np. Niemcy i Polskę. Wybór najlepszej metody w aplikacji robimy po MAPE.
+MAE to średni błąd w punktach indeksu, a MAPE w procentach, więc MAPE pozwala porównać Niemcy z Polską. Najlepszą metodę aplikacja wybiera po MAPE.
 
 **16. Wady MAPE?**
 Nie działa, gdy w danych jest zero (dzielenie przez zero); aplikacja wtedy pokazuje ostrzeżenie zamiast się wysypać. Mocniej karze błędy przy małych wartościach.
 
 **17. Czy jeden okres testowy wystarcza?**
-To uproszczenie. Lepsza byłaby walidacja krocząca, czyli kilka okien testowych po kolei. Wpisaliśmy to do dalszego rozwoju.
+To uproszczenie. Lepsza byłaby walidacja krocząca, czyli kilka okien testowych po kolei.
 
 ## Rekomendacja planistyczna
 
@@ -71,29 +71,29 @@ To założenie Z-04, przyjęte umownie jako odchylenie od średniej z ostatnich 
 Dla każdego z 12 miesięcy: ile produkować, z jakim zapasem i czy to szczyt (dodatkowe zmiany, surowce z wyprzedzeniem), czy dołek (przeglądy linii, urlopy). Dla Niemiec szczyt prognozy to lipiec 2027, +22,1% wobec średniej z ostatnich 12 miesięcy.
 
 **21. Czy bufor uwzględnia czas dostawy surowców?**
-Nie, to uproszczenie i aplikacja to zaznacza. W firmie trzeba by go przeliczyć na hektolitry i uwzględnić czas dostawy.
+Nie, aplikacja to zaznacza pod tabelą.
 
 ## Narzędzia AI
 
 **22. Co dokładnie zrobiło AI, a co wy?**
-Copilot w VS Code napisał podstawowy kod z naszych poleceń: pobieranie danych, analizę, metody i aplikację (wpisy C-001 do C-005). Claude pomógł zaplanować projekt, sprawdzić źródła i licencje, przejrzeć kod oraz napisał moduł rekomendacji i testy (oznaczone w kodzie). ChatGPT pomagał interpretować wyniki. My ustalaliśmy założenia, pisaliśmy polecenia i sprawdzaliśmy wyniki. Każde użycie jest w `docs/log_promptow.md`.
+Copilot w VS Code napisał większość kodu z naszych poleceń: pobieranie danych, analizę, metody i aplikację (wpisy C-001 do C-005). Claude pomógł zaplanować projekt, sprawdzić źródła i licencje, przejrzeć kod oraz napisał moduł rekomendacji i testy (oznaczone w kodzie). ChatGPT pomógł zinterpretować wyniki (P-001). My ustalaliśmy założenia, pisaliśmy polecenia i sprawdzaliśmy wyniki. Każde użycie jest w `docs/log_promptow.md`.
 
 **23. Jak sprawdzaliście, że AI się nie myli?**
-Wyniki MAE/MAPE odtworzyliśmy ponownym uruchomieniem skryptu. 24 testy automatyczne sprawdzają metryki i rekomendację na przykładach policzonych ręcznie. Przykład błędu AI: ChatGPT (P-001) wyjaśnił wynik „brakiem sezonowości”, a nasze dane pokazują sezonowość 0,84-0,86, więc tę tezę odrzuciliśmy.
+Wyniki MAE/MAPE odtworzyliśmy ponownym uruchomieniem skryptu. 24 testy automatyczne sprawdzają metryki i rekomendację na przykładach policzonych ręcznie. Przykład błędu AI: ChatGPT (P-001) tłumaczył wynik słabą sezonowością, a nasze dane mają sezonowość 0,84-0,86, więc tę tezę odrzuciliśmy.
 
 **24. Jak oceniacie Copilota?**
-[Ocena zespołu 1-5 z logu.] Plusy: z precyzyjnego polecenia (biblioteka, parametry, ścieżki) od razu powstaje działający kod; sam sprawdzał aplikację testem (AppTest) i dopisywał wpisy do logu. Minusy: przy ogólnym poleceniu trzeba poprawek, i nie oceni sam, czy wynik ma sens biznesowy.
+[Ocena zespołu 1-5 z logu.] Jak w poleceniu podamy bibliotekę, parametry i ścieżki, kod zwykle działa od razu, a Copilot sam sprawdzał aplikację i dopisywał wpisy do logu. Przy ogólnym poleceniu trzeba więcej poprawiać i nie oceni sam, czy wynik ma sens dla planisty.
 
 **25. Pokażcie, gdzie w kodzie jest Copilot.**
-Otworzyć `docs/log_promptow.md` (wpis C-003: dokładny prompt) i obok `src/prognozy.py` (wygenerowane funkcje). Zrzut ekranu w `docs/zrzuty_copilot/`.
+Otworzyć `docs/log_promptow.md` (wpis C-003: dokładny prompt) i obok `src/prognozy.py` (wygenerowane funkcje), tak jak na slajdzie 7.
 
 **26. Co znaczy „AI” w waszym projekcie, skoro modele są statystyczne?**
-Dwie warstwy: modele prognostyczne uczące się z danych historycznych oraz asystenci AI (Copilot, ChatGPT, Claude) użyci na każdym etapie pracy, od wyboru danych po testy.
+AI jest u nas w dwóch miejscach: modele prognozy uczą się na danych historycznych, a Copilot, ChatGPT i Claude pomagały nam przy danych, kodzie, wynikach i testach.
 
 ## Aplikacja
 
 **27. Dlaczego Streamlit?**
-Cała analiza jest w Pythonie, a Streamlit pozwala zrobić z niej aplikację webową bez osobnego frontendu. Darmowy hosting na Streamlit Community Cloud i widok na telefonie.
+Cała analiza jest w Pythonie, a Streamlit robi z niej stronę bez pisania osobnego interfejsu. Do tego darmowy hosting i działa na telefonie.
 
 **28. Jaki plik można wgrać?**
 CSV z kolumnami data i wartość, miesięczny, bez luk, minimum 48 miesięcy. Działa też plik z polskiego Excela (średnik, przecinek dziesiętny, daty `dd.mm.rrrr`).

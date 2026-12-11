@@ -183,3 +183,12 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Weryfikacja:** `parse_series_csv` z `app.py` wczytuje plik demo (60 mies., 2021-10 do 2026-09); metryki z `evaluate_method` na `main` `079d80d`. Odpowiedzi oparte na kodzie i wpisach w logu; aplikacji w chmurze z tej sesji nie otwierano.
 **Ocena przydatności (1-5):** (uzupełnić)
 **Commit:** (uzupełnić)
+
+### A-011 | 2026-12-11 | Kacper | Claude
+**Polecenie (skrót):** przegląd tekstów prezentacji pod kątem stylu i spójności liczb, potem naniesienie zaakceptowanych poprawek i przygotowanie prezentacji PowerPoint.
+**Zmienione pliki:** docs/notatki/slajdy.md, docs/notatki/pytania_i_odpowiedzi.md, docs/notatki/instrukcja_prezentacji.md, docs/log_promptow.md
+**Co zrobiono:** Poprawki zaakceptowane przez Kacpra: rola Copilota („większość kodu”, nie „cały kod”), usunięty Gemini i „na każdym etapie”, bez ikonek i symboli na slajdach, krótsze kwestie do powiedzenia na głos, ostrzeżenie, że kafelki w aplikacji liczą procenty inaczej niż tabela planu. Prezentacja .pptx (10 slajdów, ostatni ukryty) poza repo, w plikach projektu.
+**Wynik:** liczby w plikach bez zmian; kafelki aplikacji dla DE: +23,3% i zapas 11,8% (wobec średniej prognozy), tabela planu: +22,1% i bufor 11,85 pkt.
+**Weryfikacja:** liczby porównane z `reports/wyniki_metod.csv`; kafelki i plan odczytane z aplikacji uruchomionej lokalnie na `main` `da7380f`; plik .pptx sprawdzony walidatorem i podglądem slajdów.
+**Ocena przydatności (1-5):** (uzupełnić)
+**Commit:** (uzupełnić)

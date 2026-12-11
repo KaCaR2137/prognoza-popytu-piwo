@@ -1,25 +1,24 @@
 # Slajdy: treść i notatki dla mówiącego (ok. 8 min)
 
-> Szkic z 8.12.2026. Liczby sprawdzone na `main` 8.12.2026. Kto mówi: propozycja w nawiasie, szczegóły w [instrukcja_prezentacji.md](instrukcja_prezentacji.md).
-
 ---
 
 ## Slajd 1. Prognoza popytu na piwo z AI (Kacper)
 
 - Prognozowanie sezonowego popytu: piwo (Niemcy) i napoje (Polska)
-- Kacper Barczak, Emil, Dominik · AI w logistyce, UWSB Merito
-- **[KOD QR: `docs/qr_aplikacja.png`]** · https://prognoza-piwo.streamlit.app
+- Kacper Barczak, Emil (nazwisko), Dominik (nazwisko)
+- AI w logistyce, UWSB Merito
+- **[KOD QR: `docs/qr_aplikacja.png`]**, pod nim adres https://prognoza-piwo.streamlit.app
 
 *Mówi:* „Zeskanujcie kod, aplikację zobaczycie na telefonie w trakcie prezentacji.” (20 s)
 
 ---
 
-## Slajd 2. Problem: lato kontra zima (Kacper)
+## Slajd 2. Problem: sezonowy popyt (Kacper)
 
 - Browar planuje produkcję, surowce i zmiany z wyprzedzeniem
-- Niemcy: lipiec 157,7 vs luty 107,9 pkt indeksu, **szczyt +46%**
-- Polska (napoje): czerwiec vs styczeń, **+70%**
-- Błąd w prognozie = braki latem albo koszty zapasu zimą
+- Niemcy: lipiec 157,7, luty 107,9 pkt indeksu, czyli **szczyt o 46% wyżej**
+- Polska (napoje): czerwiec o **70%** wyżej niż styczeń
+- Zła prognoza to braki latem albo za duży zapas zimą
 
 **[WYKRES: `reports/figures/eurostat_c1105_de_srednia_miesieczna.png`]**
 
@@ -32,48 +31,49 @@
 - Eurostat, indeks produkcji 2021 = 100
 - Niemcy, piwo: 1991-2026, 429 miesięcy
 - Polska, wszystkie napoje: 2000-2026, 321 miesięcy (dla samego piwa brak danych)
-- 0 braków · licencja: wolne użycie z podaniem źródła
-- Założenie: produkcja ≈ popyt
+- Brak luk w danych
+- Licencja Eurostatu: można używać, podając źródło
+- Zakładamy, że produkcja odpowiada popytowi
 
 *Mówi:* dlaczego nie hektolitry i nie sprzedaż (brak otwartych danych). (40 s)
 
 ---
 
-## Slajd 4. Trzy metody, jeden test (Kacper)
+## Slajd 4. Metody i wyniki (Kacper)
 
 | | Niemcy MAPE | Polska MAPE |
 | --- | --- | --- |
-| Naiwna sezonowa | 5,77% | **6,11%** ✅ |
+| Naiwna sezonowa | 5,77% | **6,11%** |
 | Holt-Winters | 5,85% | 8,20% |
-| SARIMA | **4,61%** ✅ | 7,41% |
+| SARIMA | **4,61%** | 7,41% |
 
 - Test: ostatnie 24 miesiące (10.2024-09.2026)
-- Wniosek: nie ma jednej najlepszej metody, a prosta „jak rok temu” jest trudna do pobicia
+- Wniosek: nie ma jednej najlepszej metody, a prosta metoda naiwna sezonowa wypada bardzo dobrze
 
 *Mówi:* MAE/MAPE w jednym zdaniu, potem wniosek. (1 min 20 s)
 
 ---
 
-## Slajd 5. DEMO (Kacper mówi, Dominik obsługuje laptop)
+## Slajd 5. Demo aplikacji (Kacper mówi, Dominik obsługuje laptop)
 
-1. Niemcy: kafelki (najlepsza metoda, szczyt, bufor)
-2. Tabela metryk ✅
+1. Niemcy: kafelki na górze (najlepsza metoda, szczyt, zapas)
+2. Tabela błędów, najlepsza metoda wyróżniona
 3. Wykres prognozy z pasmem błędu
 4. Przełączenie na Polskę: wygrywa inna metoda
-5. Wgranie własnego CSV
-6. Rekomendacja: szczyt lipiec 2027, +22,1% (DE); plan 12 mies. z buforem
+5. Wgranie własnego pliku CSV
+6. Plan produkcji: szczyt w lipcu 2027, plan na 12 miesięcy z buforem
 
-*Zapas:* zrzuty ekranu aplikacji na wypadek braku internetu. (2 min)
+*Zapas:* nagranie demo, a jeśli go nie ma, zrzuty ekranu aplikacji (jak w instrukcji). (2 min)
 
 ---
 
 ## Slajd 6. Gdzie jest AI (Emil)
 
 - **Modele:** SARIMA, Holt-Winters, naiwna sezonowa (statsmodels)
-- **Copilot:** cały kod z poleceń w języku naturalnym
-- **ChatGPT/Gemini:** interpretacja wyników na każdym etapie
-- **Claude:** plan, źródła danych, przegląd kodu
-- Wszystko w logu: `docs/log_promptow.md`
+- **Copilot:** większość kodu (pobieranie danych, metody, aplikacja) z poleceń w języku naturalnym
+- **ChatGPT:** interpretacja wyników
+- **Claude:** plan, źródła danych, przegląd kodu, moduł rekomendacji i testy
+- Każde użycie AI zapisaliśmy w logu promptów (`docs/log_promptow.md`)
 
 (40 s)
 
@@ -81,21 +81,25 @@
 
 ## Slajd 7. Kod z Copilotem (Kacper)
 
-- Lewa strona: prompt C-003 („Napisz moduł src/prognozy.py z funkcjami dla trzech metod…”)
-- Prawa strona: wygenerowana funkcja `sarima_forecast`
+- Lewa strona: prompt C-003 z logu („Napisz moduł src/prognozy.py z funkcjami dla trzech metod…”)
+- Prawa strona: wygenerowana funkcja `sarima_forecast` w `src/prognozy.py`
 
-**[ZRZUT: VS Code, Copilot Chat + kod]**
+**[ZRZUT: VS Code, wpis C-003 i `src/prognozy.py` obok siebie]**
 
-*Mówi:* precyzyjny prompt (biblioteka, parametry, ścieżki) = działający kod za pierwszym razem. (1 min)
+*Mówi:* jak w poleceniu podamy bibliotekę, parametry i ścieżki plików, kod zwykle działa od razu. (1 min)
 
 ---
 
 ## Slajd 8. Ocena Copilota i AI (Dominik)
 
-- ✅ Szybkość: od promptu do działającego skryptu w minuty
-- ✅ Sam testował (AppTest) i dopisywał log
-- ⚠ Trzeba sprawdzać: ChatGPT błędnie uznał, że dane nie mają sezonowości (P-001)
-- Ocena zespołu: **[x/5]** (z logu)
+**Plusy**
+- Proste skrypty powstawały szybko
+- Copilot sam sprawdzał aplikację (AppTest) i dopisywał wpisy do logu
+
+**Minusy**
+- Wyniki trzeba sprawdzać: ChatGPT tłumaczył wynik słabą sezonowością, a nasze dane mają ją silną (P-001)
+
+Ocena zespołu: **[x/5]** (z logu)
 
 (40 s)
 
@@ -103,8 +107,6 @@
 
 ## Slajd 9. Wnioski (Dominik)
 
-1. Sezonowość 46-70% → planowanie musi być sezonowe
-2. Metodę dobieramy do szeregu, prosta metoda jako punkt odniesienia
-3. AI przyspiesza pracę, ale wynik zawsze weryfikujemy na danych
+Latem popyt jest o 46-70% wyższy niż zimą, więc plan produkcji musi to uwzględniać, a metodę prognozy trzeba dobrać do konkretnego szeregu. Narzędzia AI przyspieszyły nam pracę, ale ich wyniki sprawdzaliśmy na danych.
 
 *Mówi:* dalszy rozwój: hektolitry, dane sprzedażowe. (20 s)

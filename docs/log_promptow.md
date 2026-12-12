@@ -168,3 +168,10 @@ Numeracja: `P-xxx` ChatGPT/Gemini, `C-xxx` GitHub Copilot, `A-xxx` Claude. ID wp
 **Zmienione pliki:** docs/log_promptow.md, docs/zasady_pracy_z_ai.md, README.md, CLAUDE.md, docs/karty_zrodel/ (data pobrania, braki); usunięte docs/notatki/ i docs/wymogi_checklista.md; plik demo przeniesiony do data/przyklad/
 **Co wykorzystaliśmy:** wpisy w kolejności chronologicznej; opis podziału pracy między narzędzia zgodny z tym, co faktycznie powstało.
 **Weryfikacja:** `python -m pytest`: 24 passed; linki w README sprawdzone.
+
+### A-012 | 2026-12-12 | Kacper | Claude
+**Cel:** stała dostępność publicznej aplikacji po wysłaniu linku prowadzącemu.
+**Polecenie (skrót):** sprawdzić, czy aplikacja działa bez logowania, i zabezpieczyć ją przed usypianiem.
+**Zmienione pliki:** .github/workflows/obudz_aplikacje.yml, scripts/obudz_aplikacje.py (nowe), docs/wdrozenie.md, docs/log_promptow.md
+**Co wykorzystaliśmy:** Streamlit Community Cloud usypia aplikację po 12 h bez ruchu (dokumentacja „Manage your app”). Zaplanowany przebieg GitHub Actions co 6 h otwiera aplikację w przeglądarce Chromium, w razie potrzeby klika przycisk wybudzenia i sprawdza, czy strona się wczytała; gdy nie, przebieg kończy się błędem, a GitHub wysyła e-mail.
+**Weryfikacja:** skrypt uruchomiony na lokalnej aplikacji (`streamlit run`) zwrócił „Aplikacja działa.”; aplikacja w chmurze sprawdzona w przeglądarce 12.12, ustawienie „Make this app public” włączone.

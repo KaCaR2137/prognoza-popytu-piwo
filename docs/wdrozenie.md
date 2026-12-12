@@ -35,6 +35,10 @@ Kod repozytorium zostaje prywatny, publiczna jest tylko aplikacja.
 
 Gotowy adres aplikacji (np. `https://prognoza-piwo.streamlit.app`) wklej w dowolny generator kodów QR albo w PowerPoincie/Canvie. Sprawdź QR telefonem przed prezentacją, po przełączeniu na publiczną.
 
+## Ochrona przed usypianiem
+
+Aplikacja usypia po 12 h bez ruchu. Przebieg GitHub Actions „Obudź aplikację” (`.github/workflows/obudz_aplikacje.yml`) otwiera ją co 6 h. Ręcznie: zakładka **Actions** → **Obudź aplikację** → **Run workflow**. Gdy aplikacja zawiesi się na ładowaniu: share.streamlit.io → **⋮** przy aplikacji → **Reboot**.
+
 ## Gdy coś nie działa
 
 - **Błąd instalacji bibliotek:** zmień Python version na 3.13 w App settings i uruchom ponownie (Reboot).

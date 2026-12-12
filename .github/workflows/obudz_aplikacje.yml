@@ -1,0 +1,25 @@
+# Co 6 godzin otwiera aplikację, żeby nie zasypiała (Claude, A-012).
+# Gdy aplikacja się nie wczyta, przebieg kończy się błędem i GitHub wysyła e-mail.
+name: Obudź aplikację
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  obudz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python scripts/obudz_aplikacje.py
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zrzut-bledu
+          path: zrzut_bledu.png

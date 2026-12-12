@@ -36,10 +36,10 @@ prognoz dla każdego szeregu do `reports/figures/`.
 app.py                  # interfejs Streamlit
 src/                    # wczytanie danych, metody, metryki, rekomendacja
 data/raw/               # szeregi z API Eurostatu zapisane przez src/pobierz_dane.py jako date,value; nie edytować ręcznie
-data/processed/         # szeregi date,value
+data/przyklad/          # przykładowy CSV w formacie polskiego Excela do wgrania w aplikacji
 notebooks/              # analiza eksploracyjna
 tests/                  # testy (pytest)
-docs/log_promptow.md    # prompty ChatGPT/Gemini, użycia Copilota i Claude
+docs/log_promptow.md    # prompty i użycia Copilota, ChatGPT i Claude
 docs/karty_zrodel/      # karta źródła dla każdego zbioru
 docs/zalozenia.md       # własne założenia, oddzielone od danych źródłowych
 docs/zasady_pracy_z_ai.md
@@ -49,4 +49,4 @@ docs/zrzuty_copilot/    # zrzuty ekranu podpowiedzi Copilota do raportu i prezen
 
 ## Wykorzystanie narzędzi AI
 
-Kod piszemy w VS Code z GitHub Copilot. ChatGPT/Gemini używamy jako asystenta analitycznego na każdym etapie. Każde użycie jest zapisane w [docs/log_promptow.md](docs/log_promptow.md). Zasady: [docs/zasady_pracy_z_ai.md](docs/zasady_pracy_z_ai.md).
+Większość kodu (pobieranie danych, analiza, metody, aplikacja) powstała w VS Code z GitHub Copilot. ChatGPT pomógł w interpretacji wyników, a Claude w planie projektu, doborze źródeł danych, przeglądzie kodu, module rekomendacji i testach. Każde użycie jest zapisane w [docs/log_promptow.md](docs/log_promptow.md). Zasady: [docs/zasady_pracy_z_ai.md](docs/zasady_pracy_z_ai.md).
